@@ -24,3 +24,14 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Layout refinements */
+header {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  border-bottom: 1px solid #1e293b; /* slate‑800 */
+}
+
+aside {
+  border-right: 1px solid #1e293b;
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.05);
+}

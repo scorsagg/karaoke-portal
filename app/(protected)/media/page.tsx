@@ -1,0 +1,269 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { storage, auth, db } from "@/lib/firebase";
+import { ref, uploadBytesResumable, getDownloadURL, listAll, getMetadata } from "firebase/storage";
+import { collection, doc, setDoc, serverTimestamp, getDocs } from "firebase/firestore";
+
+interface UserFile {
+  name: string;
+  size: number;
+  type: string;
+  updatedAt: string;
+  url: string;
+}
+
+interface PortalUser {
+  uid: string;
+  email: string;
+}
+
+export default function MediaPage() {
+  const [file, setFile] = useState<File | null>(null);
+  const [uploading, setUploading] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [userFiles, setUserFiles] = useState<UserFile[]>([]);
+  const [allUsers, setAllUsers] = useState<PortalUser[]>([]);
+  const [selectedUserUid, setSelectedUserUid] = useState<string>("");
+
+  // New states for the Link Conversion feature
+  const [videoLink, setVideoLink] = useState("");
+  const [converting, setConverting] = useState(false);
+
+  useEffect(() => {
+    if (auth.currentUser) {
+      setSelectedUserUid(auth.currentUser.uid);
+      fetchAllUsers();
+    }
+  }, []);
+
+  useEffect(() => {
+    if (selectedUserUid) {
+      fetchUserFiles(selectedUserUid);
+    }
+  }, [selectedUserUid]);
+
+  const fetchAllUsers = async () => {
+    try {
+      const querySnapshot = await getDocs(collection(db, "users"));
+      const users = querySnapshot.docs.map(doc => ({
+        uid: doc.id,
+        email: doc.data().email
+      }));
+      setAllUsers(users);
+    } catch (error) {
+      console.error("Error fetching users:", error);
+    }
+  };
+
+  const fetchUserFiles = async (uid: string) => {
+    const userFolderRef = ref(storage, `users/${uid}`);
+    try {
+      const res = await listAll(userFolderRef);
+      const fileData = await Promise.all(
+        res.items.map(async (item) => {
+          const metadata = await getMetadata(item);
+          const url = await getDownloadURL(item);
+          return {
+            name: item.name,
+            size: metadata.size,
+            type: metadata.contentType || "video/mp4",
+            updatedAt: new Date(metadata.updated).toLocaleDateString(),
+            url: url
+          };
+        })
+      );
+      setUserFiles(fileData);
+    } catch (error) {
+      setUserFiles([]);
+    }
+  };
+
+  const handleUpload = () => {
+    if (!file || !auth.currentUser) return;
+    setUploading(true);
+    const storageRef = ref(storage, `users/${auth.currentUser.uid}/${file.name}`);
+    const uploadTask = uploadBytesResumable(storageRef, file);
+
+    uploadTask.on("state_changed",
+      (snapshot) => setProgress((snapshot.bytesTransferred / snapshot.totalBytes) * 100),
+      null,
+      async () => {
+        const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
+        await setDoc(doc(db, "user_uploads", file.name), {
+          title: file.name.replace(".mp4", ""),
+          url: downloadURL,
+          uid: auth.currentUser?.uid,
+          uploadedBy: auth.currentUser?.email,
+          size: file.size,
+          uploadedAt: serverTimestamp(),
+        });
+        setUploading(false);
+        setFile(null);
+        fetchUserFiles(auth.currentUser!.uid);
+      }
+    );
+  };
+
+  // Handler to submit the video URL link to your backend API route
+  const handleLinkConversion = async () => {
+    if (!videoLink.trim() || !auth.currentUser) return;
+    setConverting(true);
+
+    try {
+      // Use Cloud Function for production, local API for development
+      const apiUrl = process.env.NODE_ENV === 'production' 
+        ? 'https://us-central1-karaoke-portal-79edb.cloudfunctions.net/processVideo'
+        : '/api/convert';
+
+      const response = await fetch(apiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          videoUrl: videoLink,
+          uid: auth.currentUser.uid,
+          email: auth.currentUser.email
+        })
+      });
+
+      // Check content type
+      const contentType = response.headers.get("content-type");
+      let data;
+
+      if (!contentType || !contentType.includes("application/json")) {
+        const textError = await response.text();
+        console.error("[Media Page] Invalid content type. Response:", textError);
+        throw new Error(`Server returned invalid response (${response.status}): ${textError.substring(0, 200)}`);
+      }
+
+      data = await response.json();
+      
+      if (!response.ok) {
+        throw new Error(data.error || `Server error (${response.status})`);
+      }
+
+      setVideoLink("");
+      alert(`Successfully converted and uploaded: ${data.fileName}`);
+      fetchUserFiles(auth.currentUser.uid);
+    } catch (error: any) {
+      console.error("[Media Page] Conversion error:", error);
+      alert(`Error: ${error.message}`);
+    } finally {
+      setConverting(false);
+    }
+  };
+
+  const isViewingSelf = auth.currentUser?.uid === selectedUserUid;
+
+  return (
+    <div className="p-4 md:p-6 max-w-7xl mx-auto space-y-6">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <h1 className="text-2xl font-bold text-slate-800">Media Library</h1>
+
+        {/* User Selector Dropdown */}
+        <div className="flex items-center gap-3 bg-white p-2 rounded-lg border border-slate-200 shadow-sm">
+          <span className="text-sm font-semibold text-slate-500">View Folder:</span>
+          <select
+            value={selectedUserUid}
+            onChange={(e) => setSelectedUserUid(e.target.value)}
+            className="text-sm font-bold text-blue-600 outline-none cursor-pointer bg-transparent"
+          >
+            {allUsers.map(u => (
+              <option key={u.uid} value={u.uid}>
+                {u.uid === auth.currentUser?.uid ? "My Private Folder" : u.email}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      {isViewingSelf && (
+        <div className="bg-blue-50 p-6 rounded-xl border border-blue-100 mb-8 grid md:grid-cols-2 gap-6">
+
+          {/* Left Column: Local File Upload */}
+          <div className="space-y-2">
+            <label className="block text-xs font-bold text-blue-700 uppercase tracking-wider">
+              Upload Video File
+            </label>
+            <div className="flex flex-col sm:flex-row gap-2">
+              <input
+                type="file"
+                accept="video/mp4"
+                onChange={(e) => setFile(e.target.files?.[0] || null)}
+                className="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-700"
+              />
+              <button
+                onClick={handleUpload}
+                disabled={!file || uploading}
+                className="w-full sm:w-auto bg-blue-600 text-white px-6 py-2 rounded-full font-bold shadow-md transition-all active:scale-95 disabled:bg-slate-300 whitespace-nowrap"
+              >
+                {uploading ? `Uploading ${Math.round(progress)}%` : "Upload"}
+              </button>
+            </div>
+          </div>
+
+          {/* Right Column: URL Converter Link Input */}
+          <div className="border-t md:border-t-0 md:border-l border-blue-200 pt-4 md:pt-0 md:pl-6 space-y-2">
+            <label className="block text-xs font-bold text-blue-700 uppercase tracking-wider">
+              Convert via Video Link
+            </label>
+            <div className="flex gap-2">
+              <input
+                type="url"
+                value={videoLink}
+                onChange={(e) => setVideoLink(e.target.value)}
+                placeholder="Paste YouTube link here..."
+                className="w-full px-4 py-2 text-sm rounded-full border border-slate-200 bg-white outline-none focus:border-blue-500 transition-all"
+              />
+              <button
+                onClick={handleLinkConversion}
+                disabled={converting || !videoLink.trim()}
+                className="bg-indigo-600 text-white px-6 py-2 rounded-full font-bold shadow-md transition-all active:scale-95 disabled:bg-slate-300 whitespace-nowrap"
+              >
+                {converting ? "Converting..." : "Convert"}
+              </button>
+            </div>
+          </div>
+
+        </div>
+      )}
+
+      <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div className="md:hidden bg-slate-50 px-4 py-2 text-[10px] text-slate-500 italic border-b">
+          ← Swipe for details
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse min-w-[600px]">
+            <thead className="bg-slate-50 border-b text-slate-500 text-sm">
+              <tr>
+                <th className="px-6 py-3 w-16 text-center">Play</th>
+                <th className="px-6 py-3 font-semibold">Name</th>
+                <th className="px-6 py-3 font-semibold">Size</th>
+                <th className="px-6 py-3 font-semibold">Uploaded</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 text-sm">
+              {userFiles.length > 0 ? userFiles.map((f, i) => (
+                <tr key={i} className="hover:bg-slate-50 transition-colors group">
+                  <td className="px-4 py-4 text-center">
+                    <button
+                      onClick={() => window.open(`/player?url=${encodeURIComponent(f.url)}&title=${encodeURIComponent(f.name)}`, "_blank", "width=1000,height=650")}
+                      className="cursor-pointer hover:scale-125 transition-transform inline-block p-1"
+                    >
+                      <span className="pointer-events-none text-xl">▶️</span>
+                    </button>
+                  </td>
+                  <td className="px-6 py-4 font-bold text-slate-900 select-all">{f.name}</td>
+                  <td className="px-6 py-4 text-slate-600">{(f.size / (1024 * 1024)).toFixed(2)} MB</td>
+                  <td className="px-6 py-4 text-slate-600">{f.updatedAt}</td>
+                </tr>
+              )) : (
+                <tr><td colSpan={4} className="p-10 text-center text-slate-400">No uploads found in this folder.</td></tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}

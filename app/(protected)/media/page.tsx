@@ -79,31 +79,70 @@ export default function MediaPage() {
     }
   };
 
-  const handleUpload = () => {
-    if (!file || !auth.currentUser) return;
-    setUploading(true);
-    const storageRef = ref(storage, `users/${auth.currentUser.uid}/${file.name}`);
-    const uploadTask = uploadBytesResumable(storageRef, file);
+const handleUpload = () => {
+  if (!file || !auth.currentUser) return;
+  console.log("Starting upload for file:", file.name, "size:", file.size);
+  setUploading(true);
 
-    uploadTask.on("state_changed",
-      (snapshot) => setProgress((snapshot.bytesTransferred / snapshot.totalBytes) * 100),
-      null,
-      async () => {
+  // Upload to Storage under users/{uid}/{file.name}
+  const storageRef = ref(storage, `users/${auth.currentUser.uid}/${file.name}`);
+  const uploadTask = uploadBytesResumable(storageRef, file);
+
+  uploadTask.on(
+    "state_changed",
+    (snapshot) => {
+      // Handle progress updates
+      console.log("Upload snapshot:", snapshot);
+      if (snapshot.totalBytes > 0) {
+        const progressPercentage =
+          (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+        setProgress(progressPercentage);
+        console.log(`Upload progress: ${progressPercentage.toFixed(2)}%`);
+      } else {
+        console.log("Total bytes is 0, skipping progress update");
+      }
+    },
+    (error) => {
+      // Handle upload errors
+      console.error("Upload error:", error);
+      alert(`Upload failed: ${error.message}`);
+      setUploading(false);
+      setFile(null);
+    },
+    async () => {
+      try {
+        // Get download URL after upload
         const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
-        await setDoc(doc(db, "user_uploads", file.name), {
+
+        // Save metadata in Firestore under users/{uid}/{file.name}
+        const songDocRef = doc(db, "users", auth.currentUser.uid, "songs", file.name);
+        await setDoc(songDocRef, {
           title: file.name.replace(".mp4", ""),
+          storagePath: `users/${auth.currentUser.uid}/${file.name}`,
           url: downloadURL,
-          uid: auth.currentUser?.uid,
-          uploadedBy: auth.currentUser?.email,
+          uid: auth.currentUser.uid,
+          uploadedBy: auth.currentUser.email,
           size: file.size,
           uploadedAt: serverTimestamp(),
         });
+
         setUploading(false);
         setFile(null);
-        fetchUserFiles(auth.currentUser!.uid);
+
+        // Refresh user’s file list
+        fetchUserFiles(auth.currentUser.uid);
+      } catch (docError) {
+        console.error("Firestore document error:", docError);
+        alert(
+          `Upload completed but failed to save to database: ${docError.message}`
+        );
+        setUploading(false);
+        setFile(null);
       }
-    );
-  };
+    }
+  );
+};
+
 
   // Handler to submit the video URL link to your backend API route
   const handleLinkConversion = async () => {
@@ -192,6 +231,9 @@ export default function MediaPage() {
                 onChange={(e) => setFile(e.target.files?.[0] || null)}
                 className="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-700"
               />
+              <div className="text-xs text-slate-500 mt-1">
+                File size: {(file?.size / (1024 * 1024)).toFixed(2)} MB
+              </div>
               <button
                 onClick={handleUpload}
                 disabled={!file || uploading}

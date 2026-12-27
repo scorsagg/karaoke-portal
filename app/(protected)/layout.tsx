@@ -9,8 +9,6 @@ import MobileSidebar from "@/components/MobileSidebar";
 import MobileNav from "@/components/MobileNav";
 import HeaderLogout from "@/components/HeaderLogout";
 
-export const dynamic = "force-dynamic";
-
 export default function ProtectedLayout({ children }: { children: React.ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 

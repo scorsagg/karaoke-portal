@@ -2,8 +2,9 @@
 
 import { useState, useEffect } from "react";
 import { storage, auth, db } from "@/lib/firebase";
-import { ref, uploadBytesResumable, getDownloadURL, listAll, getMetadata } from "firebase/storage";
-import { collection, doc, setDoc, serverTimestamp, getDocs } from "firebase/firestore";
+import { ref, uploadBytesResumable, getDownloadURL, listAll, getMetadata, deleteObject } from "firebase/storage";
+import { collection, deleteDoc, doc, setDoc, serverTimestamp, getDocs } from "firebase/firestore";
+import { useAuth } from "@/components/AuthProvider";
 
 interface UserFile {
   name: string;
@@ -19,12 +20,14 @@ interface PortalUser {
 }
 
 export default function MediaPage() {
+  const { role } = useAuth();
   const [file, setFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
   const [progress, setProgress] = useState(0);
   const [userFiles, setUserFiles] = useState<UserFile[]>([]);
   const [allUsers, setAllUsers] = useState<PortalUser[]>([]);
   const [selectedUserUid, setSelectedUserUid] = useState<string>("");
+  const [deletingFile, setDeletingFile] = useState<string | null>(null);
 
   // New states for the Link Conversion feature
   const [videoLink, setVideoLink] = useState("");
@@ -80,12 +83,13 @@ export default function MediaPage() {
   };
 
 const handleUpload = () => {
-  if (!file || !auth.currentUser) return;
+  const currentUser = auth.currentUser;
+  if (!file || !currentUser) return;
   console.log("Starting upload for file:", file.name, "size:", file.size);
   setUploading(true);
 
   // Upload to Storage under users/{uid}/{file.name}
-  const storageRef = ref(storage, `users/${auth.currentUser.uid}/${file.name}`);
+  const storageRef = ref(storage, `users/${currentUser.uid}/${file.name}`);
   const uploadTask = uploadBytesResumable(storageRef, file);
 
   uploadTask.on(
@@ -115,13 +119,13 @@ const handleUpload = () => {
         const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
 
         // Save metadata in Firestore under users/{uid}/{file.name}
-        const songDocRef = doc(db, "users", auth.currentUser.uid, "songs", file.name);
+        const songDocRef = doc(db, "users", currentUser.uid, "songs", file.name);
         await setDoc(songDocRef, {
           title: file.name.replace(".mp4", ""),
-          storagePath: `users/${auth.currentUser.uid}/${file.name}`,
+          storagePath: `users/${currentUser.uid}/${file.name}`,
           url: downloadURL,
-          uid: auth.currentUser.uid,
-          uploadedBy: auth.currentUser.email,
+          uid: currentUser.uid,
+          uploadedBy: currentUser.email,
           size: file.size,
           uploadedAt: serverTimestamp(),
         });
@@ -130,11 +134,12 @@ const handleUpload = () => {
         setFile(null);
 
         // Refresh user’s file list
-        fetchUserFiles(auth.currentUser.uid);
-      } catch (docError) {
+        fetchUserFiles(currentUser.uid);
+      } catch (docError: unknown) {
         console.error("Firestore document error:", docError);
+        const message = docError instanceof Error ? docError.message : "Unknown error";
         alert(
-          `Upload completed but failed to save to database: ${docError.message}`
+          `Upload completed but failed to save to database: ${message}`
         );
         setUploading(false);
         setFile(null);
@@ -194,6 +199,24 @@ const handleUpload = () => {
 
   const isViewingSelf = auth.currentUser?.uid === selectedUserUid;
 
+  const handleDelete = async (fileName: string) => {
+    if (role !== "admin") return;
+    if (!selectedUserUid) return;
+    if (!window.confirm(`Delete "${fileName}"?`)) return;
+
+    setDeletingFile(fileName);
+    try {
+      await deleteObject(ref(storage, `users/${selectedUserUid}/${fileName}`));
+      await deleteDoc(doc(db, "users", selectedUserUid, "songs", fileName));
+      await fetchUserFiles(selectedUserUid);
+    } catch (error) {
+      console.error("Failed to delete media:", error);
+      alert("Failed to delete the media. With the preserved rules, an admin cannot delete another user's folder.");
+    } finally {
+      setDeletingFile(null);
+    }
+  };
+
   return (
     <div className="p-4 md:p-6 max-w-7xl mx-auto space-y-6">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
@@ -232,7 +255,7 @@ const handleUpload = () => {
                 className="block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-700"
               />
               <div className="text-xs text-slate-500 mt-1">
-                File size: {(file?.size / (1024 * 1024)).toFixed(2)} MB
+                File size: {file ? (file.size / (1024 * 1024)).toFixed(2) : "0.00"} MB
               </div>
               <button
                 onClick={handleUpload}
@@ -282,6 +305,7 @@ const handleUpload = () => {
                 <th className="px-6 py-3 font-semibold">Name</th>
                 <th className="px-6 py-3 font-semibold">Size</th>
                 <th className="px-6 py-3 font-semibold">Uploaded</th>
+                {role === "admin" && <th className="px-6 py-3 font-semibold">Actions</th>}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-sm">
@@ -298,9 +322,20 @@ const handleUpload = () => {
                   <td className="px-6 py-4 font-bold text-slate-900 select-all">{f.name}</td>
                   <td className="px-6 py-4 text-slate-600">{(f.size / (1024 * 1024)).toFixed(2)} MB</td>
                   <td className="px-6 py-4 text-slate-600">{f.updatedAt}</td>
+                  {role === "admin" && (
+                    <td className="px-6 py-4">
+                      <button
+                        onClick={() => handleDelete(f.name)}
+                        disabled={deletingFile === f.name}
+                        className="rounded-md bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100 disabled:opacity-50"
+                      >
+                        {deletingFile === f.name ? "Deleting..." : "Delete"}
+                      </button>
+                    </td>
+                  )}
                 </tr>
               )) : (
-                <tr><td colSpan={4} className="p-10 text-center text-slate-400">No uploads found in this folder.</td></tr>
+                <tr><td colSpan={role === "admin" ? 5 : 4} className="p-10 text-center text-slate-400">No uploads found in this folder.</td></tr>
               )}
             </tbody>
           </table>

@@ -2,11 +2,19 @@
 import { signOut } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import { useRouter } from "next/navigation";
+import { useAuth } from "@/components/AuthProvider";
 
 export default function HeaderLogout() {
+  const { signOutMock } = useAuth();
+  const isMockMode = process.env.NEXT_PUBLIC_APP_MODE === "mock";
   const router = useRouter();
 
   const handleLogout = async () => {
+    if (isMockMode) {
+      signOutMock();
+      router.push("/login");
+      return;
+    }
     try {
       await signOut(auth);
       router.push("/login");

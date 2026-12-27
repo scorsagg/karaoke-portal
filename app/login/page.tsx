@@ -8,10 +8,11 @@ import { useAuth } from "@/components/AuthProvider";
 
 export default function LoginPage() {
   const router = useRouter();
-  const { user } = useAuth();
+  const { user, signInMock } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const isMockMode = process.env.NEXT_PUBLIC_APP_MODE === "mock";
 
   useEffect(() => {
     if (user) {
@@ -40,6 +41,28 @@ export default function LoginPage() {
       setError(err.message || "Google login failed");
     }
   };
+
+  const handleMockLogin = () => {
+    signInMock();
+    router.push("/dashboard");
+  };
+
+  if (isMockMode) {
+    return (
+      <main className="min-h-screen flex items-center justify-center bg-slate-900 text-white">
+        <div className="w-full max-w-md bg-slate-800 p-6 rounded-lg shadow text-center">
+          <h1 className="text-2xl font-semibold mb-2">Karaoke Portal</h1>
+          <p className="text-sm text-slate-300 mb-5">Local/offline verification mode</p>
+          <button
+            onClick={handleMockLogin}
+            className="w-full bg-emerald-500 hover:bg-emerald-600 text-sm font-medium py-2 rounded"
+          >
+            Continue in local mode
+          </button>
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main className="min-h-screen flex items-center justify-center bg-slate-900 text-white">

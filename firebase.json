@@ -1,7 +1,7 @@
 {
   "hosting": {
     "public": "out",
-    "cleanUrls": true,
+    "cleanUrls": false,
     "ignore": [
       "firebase.json",
       "**/.*",
@@ -9,18 +9,34 @@
     ],
     "rewrites": [
       {
-        "source": "/songs",
-        "destination": "/songs.html"
-      },
-      {
-        "source": "/player",
-        "destination": "/player.html"
-      },
-      {
         "source": "**",
         "destination": "/index.html"
       }
     ]
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "storage": {
+    "rules": "storage.rules"
+  },
+  "emulators": {
+    "auth": {
+      "port": 9099
+    },
+    "firestore": {
+      "port": 8080
+    },
+    "storage": {
+      "port": 9199
+    },
+    "hosting": {
+      "port": 5000
+    },
+    "ui": {
+      "enabled": true
+    },
+    "singleProjectMode": true
   },
   "functions": [
     {

@@ -1,8 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { db } from "@/lib/firebase"; 
-import { collection, onSnapshot, query, orderBy } from "firebase/firestore";
+import { db, storage } from "@/lib/firebase";
+import { collection, deleteDoc, doc, onSnapshot, query, orderBy } from "firebase/firestore";
+import { deleteObject, ref } from "firebase/storage";
+import { useAuth } from "@/components/AuthProvider";
 
 interface Song {
   id: string;
@@ -11,12 +13,15 @@ interface Song {
   size?: number;
   type?: string;
   updatedAt?: any;
+  storagePath?: string;
 }
 
 export default function SongsPage() {
   const [songs, setSongs] = useState<Song[]>([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [loading, setLoading] = useState(true);
+  const { role } = useAuth();
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   useEffect(() => {
     const q = query(collection(db, "songs"), orderBy("title", "asc"));
@@ -52,6 +57,24 @@ export default function SongsPage() {
       "_blank",
       `width=1000,height=650,resizable=yes`
     );
+  };
+
+  const handleDelete = async (song: Song) => {
+    if (role !== "admin") return;
+    if (!window.confirm(`Delete "${song.title}"?`)) return;
+
+    setDeletingId(song.id);
+    try {
+      if (song.storagePath) {
+        await deleteObject(ref(storage, song.storagePath));
+      }
+      await deleteDoc(doc(db, "songs", song.id));
+    } catch (error) {
+      console.error("Failed to delete song:", error);
+      alert("Failed to delete the song. The current Firebase rules may not allow this operation.");
+    } finally {
+      setDeletingId(null);
+    }
   };
 
   if (loading) return <div className="p-10 text-center text-slate-500 font-medium">Loading Library...</div>;
@@ -90,6 +113,7 @@ export default function SongsPage() {
                 <th className="px-4 md:px-6 py-3 font-semibold">Size</th>
                 <th className="px-4 md:px-6 py-3 font-semibold">Type</th>
                 <th className="px-4 md:px-6 py-3 font-semibold">Last modified</th>
+                {role === "admin" && <th className="px-4 md:px-6 py-3 font-semibold">Actions</th>}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-xs md:text-sm">
@@ -120,6 +144,17 @@ export default function SongsPage() {
                   <td className="px-4 md:px-6 py-4 text-slate-600 whitespace-nowrap">
                     {formatDate(song.updatedAt)}
                   </td>
+                  {role === "admin" && (
+                    <td className="px-4 md:px-6 py-4 whitespace-nowrap">
+                      <button
+                        onClick={() => handleDelete(song)}
+                        disabled={deletingId === song.id}
+                        className="rounded-md bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100 disabled:opacity-50"
+                      >
+                        {deletingId === song.id ? "Deleting..." : "Delete"}
+                      </button>
+                    </td>
+                  )}
                 </tr>
               ))}
             </tbody>

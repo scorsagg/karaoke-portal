@@ -37,6 +37,7 @@ export default function DashboardPage() {
         text: request,
         status: "pending",
         userEmail: auth.currentUser.email,
+        uid: auth.currentUser.uid,
         createdAt: serverTimestamp(),
       });
       setRequest("");

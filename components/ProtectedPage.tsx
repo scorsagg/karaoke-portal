@@ -4,15 +4,23 @@ import { ReactNode, useEffect } from "react";
 import { useAuth } from "./AuthProvider";
 import { useRouter } from "next/navigation";
 
-export function ProtectedPage({ children }: { children: ReactNode }) {
-  const { user, loading } = useAuth();
+export function ProtectedPage({
+  children,
+  requiredRole,
+}: {
+  children: ReactNode;
+  requiredRole?: "admin" | "member";
+}) {
+  const { user, role, loading } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
     if (!loading && !user) {
       router.replace("/login");
+    } else if (!loading && requiredRole === "admin" && role !== "admin") {
+      router.replace("/dashboard");
     }
-  }, [loading, user, router]);
+  }, [loading, user, role, requiredRole, router]);
 
   if (loading) {
     return (
@@ -23,6 +31,7 @@ export function ProtectedPage({ children }: { children: ReactNode }) {
   }
 
   if (!user) return null;
+  if (requiredRole === "admin" && role !== "admin") return null;
 
   return <>{children}</>;
 }

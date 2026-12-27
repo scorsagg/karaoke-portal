@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Karaoke Portal — Operations Console</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <p class="eyebrow">Local operations console</p>
+      <h1>Karaoke Portal Manager</h1>
+      <p class="subtitle">Choose an outcome instead of remembering commands.</p>
+    </div>
+    <div class="header-status"><span class="status-dot"></span><span>Local only · <strong id="health">checking</strong></span></div>
+  </header>
+
+  <main>
+    <nav class="mode-tabs" aria-label="Operations areas">
+      <button class="active" data-filter="all">Overview</button>
+      <button data-filter="once">Set once</button>
+      <button data-filter="local">Local work</button>
+      <button data-filter="emulator">Emulators</button>
+      <button data-filter="change">Build & deploy</button>
+      <button data-filter="production">Production</button>
+    </nav>
+
+    <section class="notice">
+      <strong>Safe by design:</strong> this separate console only runs a named set of actions against the neighboring repository. It binds to <code>127.0.0.1</code>. Remove this folder at any time; the karaoke app is not modified by it.
+    </section>
+
+    <section class="section" data-section="once">
+      <div class="section-heading"><div><span class="section-icon">1</span><h2>Set once, then mostly forget</h2></div><p>Infrastructure and machine setup.</p></div>
+      <div class="grid">
+        <article class="card"><span class="chip rare">Rare / reference</span><h3>Check required tools</h3><p>Node 22, npm, Firebase CLI, Java 25+, and optional gcloud.</p><button data-action="check-tools">Check installed tools</button></article>
+        <article class="card"><span class="chip rare">One time</span><h3>Sign in to Firebase</h3><p>Opens a terminal; complete Google sign-in there.</p><button data-special="firebase-login">Open Firebase login</button></article>
+        <article class="card"><span class="chip rare">One time</span><h3>Select this project's Firebase resources</h3><p>Use `karaoke-portal-79edb` for this repository.</p><button data-action="select-project">Select project</button></article>
+        <article class="card"><span class="chip rare">One time / only when values change</span><h3>Browser Firebase configuration</h3><p>Create/open `.env.local`. Fill Firebase web values in it.</p><button data-special="open-env">Create/open environment file</button></article>
+        <article class="card"><span class="chip rare">One time / dependency changes</span><h3>Install application dependencies</h3><p>Install both the web app and Functions packages.</p><div class="button-row"><button data-action="install-app-deps">Web app</button><button data-action="install-functions-deps">Functions</button></div></article>
+        <article class="card link-card"><span class="chip reference">Console</span><h3>Firebase Console</h3><p>Authentication, project settings, Usage and billing, Hosting, and deployed services.</p><button data-special="open-firebase-console">Open Firebase Console</button></article>
+        <article class="card link-card"><span class="chip reference">Console</span><h3>Google Cloud Console</h3><p>IAM, APIs, quotas, logs, billing, and lower-level Cloud details.</p><button data-special="open-google-console">Open Google Cloud Console</button></article>
+      </div>
+    </section>
+
+    <section class="section" data-section="local">
+      <div class="section-heading"><div><span class="section-icon">2</span><h2>Local work</h2></div><p>Choose exactly one app mode.</p></div>
+      <div class="grid">
+        <article class="card"><span class="chip local">No cloud</span><h3>Offline / mock UI</h3><p>Test navigation and layout without Firebase-backed data.</p><button data-start="app-mock">Start mock app</button><button class="secondary" data-stop="app">Stop app processes</button></article>
+        <article class="card"><span class="chip local">Production configuration</span><h3>Local app against production Firebase</h3><p>Use only when intentional; writes affect production.</p><button data-start="app-production">Start production-config app</button><button class="secondary" data-stop="app">Stop app processes</button></article>
+        <article class="card"><span class="chip local">Routine check</span><h3>Code quality</h3><p>Run the repository's lint check.</p><button data-action="lint">Run lint</button></article>
+      </div>
+    </section>
+
+    <section class="section" data-section="emulator">
+      <div class="section-heading"><div><span class="section-icon">3</span><h2>Emulator workspace</h2></div><p>Start the emulator suite, then the app configured to use it.</p></div>
+      <div class="grid">
+        <article class="card"><span class="chip emulator">Local Firebase</span><h3>1 · Start Auth, Firestore, and Storage</h3><p>Emulator users and data are separate from production.</p><button data-start="emulators">Start emulator suite</button><button class="secondary" data-stop="emulators">Stop emulator suite</button></article>
+        <article class="card"><span class="chip emulator">Next.js</span><h3>2 · Start app for emulators</h3><p>Uses emulator connection settings and should not use mock mode.</p><button data-start="app-emulator">Start emulator-configured app</button><button class="secondary" data-stop="app">Stop app processes</button></article>
+        <article class="card link-card"><span class="chip emulator">Local UI</span><h3>Open Emulator UI</h3><p>Create test users and role documents; keep emulator and production data separate.</p><button data-special="open-emulator-ui">Open Emulator UI</button></article>
+      </div>
+    </section>
+
+    <section class="section" data-section="change">
+      <div class="section-heading"><div><span class="section-icon">4</span><h2>After code or rules change</h2></div><p>Run these in order.</p></div>
+      <div class="grid">
+        <article class="card sequence"><span class="step">1</span><h3>Quality check</h3><p>Catch lint/type/style issues.</p><button data-action="lint">Run lint</button></article>
+        <article class="card sequence"><span class="step">2</span><h3>Build static app</h3><p>Create the production `out/` export.</p><button data-action="build">Build app</button></article>
+        <article class="card sequence"><span class="step">3</span><h3>Check rules</h3><p>Compile/deploy-plan Firestore and Storage rules without deploying.</p><button data-action="rules-dry-run">Dry-run rules</button></article>
+      </div>
+    </section>
+
+    <section class="section" data-section="production">
+      <div class="section-heading"><div><span class="section-icon">5</span><h2>Production — intentional deploy only</h2></div><p>Separate deploy targets reduce surprise.</p></div>
+      <div class="grid">
+        <article class="card production"><span class="chip live">Deploy</span><h3>Hosting only</h3><p>Deploy the static `out/` frontend.</p><button data-confirm-action="deploy-hosting">Deploy Hosting</button></article>
+        <article class="card production"><span class="chip live">Deploy</span><h3>Firestore + Storage rules</h3><p>Replace deployed authorization rules.</p><button data-confirm-action="deploy-rules">Deploy rules</button></article>
+        <article class="card production"><span class="chip live">Deploy</span><h3>Cloud Functions</h3><p>Deploy server-side functions when intentionally changed.</p><button data-confirm-action="deploy-functions">Deploy Functions</button></article>
+        <article class="card link-card"><span class="chip live">Verify</span><h3>Open deployed app</h3><p>Perform login, navigation, permissions, and mobile checks.</p><button data-special="open-hosting">Open Hosting app</button></article>
+      </div>
+    </section>
+
+    <section class="section reference">
+      <div class="section-heading"><div><span class="section-icon">i</span><h2>Things that do not belong in this console</h2></div><p>Use their named consoles and review these carefully.</p></div>
+      <div class="grid">
+        <article class="card"><h3>Billing and quotas</h3><p>Google Cloud Console / Firebase Usage and billing. Not automated here.</p></article>
+        <article class="card"><h3>IAM and APIs</h3><p>Google Cloud Console. Permissions and enabled APIs are account/project decisions.</p></article>
+        <article class="card"><h3>Firestore/Storage data</h3><p>Firebase or emulator Console. Emulator and production records are separate.</p></article>
+        <article class="card"><h3>Security review</h3><p>Review rules and server identity (verified ID token) before production deployment.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <aside id="output-panel" aria-live="polite">
+    <div class="output-header"><div><span class="pulse"></span><strong id="output-title">Ready</strong></div><button id="close-output" aria-label="Close output">Close</button></div>
+    <pre id="output">Choose an action to see its result here.</pre>
+  </aside>
+
+  <script src="/app.js"></script>
+</body>
+</html>

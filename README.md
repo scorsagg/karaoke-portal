@@ -2,6 +2,10 @@
 
 Next.js static frontend for local/offline verification and Firebase Hosting.
 
+## Local operations console
+
+For a separate, local-only UI for setup, emulator, build, and deployment actions, see [Karaoke-Portal-Manager](Karaoke-Portal-Manager/README.md). It is independent of the Karaoke Portal runtime and can be removed by deleting that folder.
+
 ## Local/offline mode
 
 ```powershell
@@ -39,7 +43,7 @@ For the system/operations overview, service ownership, maintenance workflow, and
 ### Emulator prerequisites
 
 - Firebase CLI: `firebase --version`
-- Java for the Firestore emulator: `java -version`
+- Java 25 or newer for the Firestore emulator: `java -version`
 - The Firebase project selected by [.firebaserc](.firebaserc)
 - `.env.local` containing the Firebase web configuration
 

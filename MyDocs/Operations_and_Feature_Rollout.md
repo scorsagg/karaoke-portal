@@ -89,7 +89,7 @@ java -version
 gcloud --version
 ```
 
-`gcloud` is optional for most basic Firebase workflows. Java is required for relevant Firebase emulator components.
+`gcloud` is optional for most basic Firebase workflows. Java 25 or newer is required for the Firestore emulator with the installed Firebase CLI 16.0.1.
 
 Install repository dependencies:
 

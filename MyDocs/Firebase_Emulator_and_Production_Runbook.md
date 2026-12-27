@@ -25,7 +25,7 @@ firebase --version
 java -version
 ```
 
-The Firestore emulator requires Java. A JDK is recommended. Cloud Functions use Node.js 22 as declared in `functions/package.json`. Login and select the project:
+The Firestore emulator requires Java 25 or newer with Firebase CLI 16.0.1. Cloud Functions use Node.js 22 as declared in `functions/package.json`. Login and select the project:
 
 ```powershell
 firebase login

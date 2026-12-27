@@ -1,0 +1,9 @@
+{
+  "name": "karaoke-portal-manager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local operations console for the adjacent Karaoke Portal",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

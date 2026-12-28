@@ -30,7 +30,12 @@ export const db = getFirestore(app);
 export const storage = getStorage(app);
 export const functions = getFunctions(app);
 
-if (process.env.NEXT_PUBLIC_USE_FIREBASE_EMULATORS === "true") {
+const isLocalHost =
+  typeof window !== "undefined" &&
+  (window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1");
+
+if (process.env.NEXT_PUBLIC_USE_FIREBASE_EMULATORS === "true" && isLocalHost) {
   connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
   connectFirestoreEmulator(db, "127.0.0.1", 8080);
   connectStorageEmulator(storage, "127.0.0.1", 9199);

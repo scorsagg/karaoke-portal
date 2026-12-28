@@ -93,9 +93,9 @@ Do not set `NEXT_PUBLIC_APP_MODE=mock` when testing emulator Firebase behavior.
 
 Emulator users are separate from production Authentication users.
 
-For a staging copy of production account identities and Firestore documents, first start
-the Auth and Firestore emulators, authenticate Application Default Credentials to production,
-and run:
+For a staging copy of production account identities, Firestore documents, and `users/`
+Storage objects, first start the Auth, Firestore, and Storage emulators, authenticate
+Application Default Credentials to production, and run:
 
 ```powershell
 $env:STAGING_USER_PASSWORD="<a non-production temporary password>"
@@ -108,10 +108,11 @@ and custom claims in emulator Auth. Firebase does not permit exporting productio
 credentials through this workflow, so every recreated account uses
 `STAGING_USER_PASSWORD`. Production social-provider sign-in cannot be reproduced; account
 records are copied, but provider sign-in should be treated separately. Firestore is copied
-recursively. Storage objects and the deployed production rule revisions are not copied by
-this command. Emulator rules continue to come from `firestore.rules` and `storage.rules`;
-review/reconcile those files against production in Firebase Console before using the staging
-environment as a production replica.
+recursively. Storage objects under `users/` are downloaded from production and uploaded
+to the Storage emulator, and emulator Storage objects are cleared before the copy. The
+deployed production rule revisions are not copied by this command. Emulator rules continue
+to come from `firestore.rules` and `storage.rules`; review/reconcile those files against
+production in Firebase Console before using the staging environment as a production replica.
 
 ### Create test roles
 

@@ -13,7 +13,7 @@ export default function HomePage() {
       if (user) router.replace("/dashboard");
       else router.replace("/login");
     }
-  }, [loading, user]);
+  }, [loading, router, user]);
 
   return <p className="p-4">Loading...</p>;
 }

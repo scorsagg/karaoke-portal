@@ -154,7 +154,6 @@ Uploading a Storage object does not automatically create a Firestore catalog doc
 - Refresh protected routes.
 - Member and admin navigation.
 - `/media` folder viewing and uploads.
-- `/songs` catalog and playback.
 - Search and responsive layout.
 - Storage upload/download.
 - Permission-denied cases.

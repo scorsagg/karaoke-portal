@@ -72,7 +72,7 @@ export default function DashboardPage() {
               </p>
               {/* Button changed to neutral white/slate hover */}
               <Link href="/media" className="inline-block bg-white text-slate-900 font-bold px-6 py-2 rounded-full hover:bg-slate-100 transition-colors shadow-md">
-                View & Upload Songs →
+                View & Upload Media →
               </Link>
             </section>
 

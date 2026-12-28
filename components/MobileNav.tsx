@@ -8,7 +8,6 @@ export default function MobileNav() {
 
   const navItems = [
     { name: "Home", href: "/dashboard", icon: "🏠" },
-    { name: "Songs", href: "/songs", icon: "🎵" },
     { name: "Media", href: "/media", icon: "🎬" },
     { name: "Tools", href: "/tools", icon: "🧰" },
     { name: "Events", href: "/events", icon: "📅" },

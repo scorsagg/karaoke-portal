@@ -92,7 +92,7 @@ Desktop integration can be added later through an explicit local companion/servi
 
 Before adding features, establish one authoritative implementation:
 
-1. Inventory pages and identify one canonical route/page for Dashboard, Media, Songs, Player, Tools, Events/History, and Admin.
+1. Inventory pages and identify one canonical route/page for Dashboard, Media, Player, Tools, Events/History, and Admin.
 2. Archive or remove duplicate dashboard/page variants.
 3. Choose the frontend deployment model.
 4. Remove Next.js API routes or Firebase Functions that do not belong to the selected backend model.

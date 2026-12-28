@@ -11,7 +11,6 @@ export default function MobileSidebar({ open, onClose }: { open: boolean; onClos
     { name: "Events", href: "/events" },
     { name: "History", href: "/history" },
     { name: "Media", href: "/media" },
-    { name: "Songs", href: "/songs" },
     { name: "Tools", href: "/tools" },
   ];
 

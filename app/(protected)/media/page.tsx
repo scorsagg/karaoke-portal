@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { storage, auth, db } from "@/lib/firebase";
-import { ref, uploadBytesResumable, getDownloadURL, listAll, getMetadata, deleteObject } from "firebase/storage";
-import { collection, deleteDoc, doc, setDoc, serverTimestamp, getDocs } from "firebase/firestore";
+import { storage, auth, db, functions } from "@/lib/firebase";
+import { ref, uploadBytesResumable, getDownloadURL, listAll, getMetadata } from "firebase/storage";
+import { doc, setDoc, serverTimestamp, getDocs, collection } from "firebase/firestore";
+import { httpsCallable } from "firebase/functions";
 import { useAuth } from "@/components/AuthProvider";
 
 interface UserFile {
@@ -20,7 +21,7 @@ interface PortalUser {
 }
 
 export default function MediaPage() {
-  const { role } = useAuth();
+  const { user, role } = useAuth();
   const [file, setFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -28,17 +29,17 @@ export default function MediaPage() {
   const [allUsers, setAllUsers] = useState<PortalUser[]>([]);
   const [selectedUserUid, setSelectedUserUid] = useState<string>("");
   const [deletingFile, setDeletingFile] = useState<string | null>(null);
+  const [deletingFolder, setDeletingFolder] = useState(false);
 
   // New states for the Link Conversion feature
   const [videoLink, setVideoLink] = useState("");
   const [converting, setConverting] = useState(false);
 
   useEffect(() => {
-    if (auth.currentUser) {
-      setSelectedUserUid(auth.currentUser.uid);
-      fetchAllUsers();
-    }
-  }, []);
+    if (!user) return;
+    setSelectedUserUid(user.uid);
+    fetchAllUsers();
+  }, [user]);
 
   useEffect(() => {
     if (selectedUserUid) {
@@ -56,6 +57,7 @@ export default function MediaPage() {
       setAllUsers(users);
     } catch (error) {
       console.error("Error fetching users:", error);
+      setAllUsers([]);
     }
   };
 
@@ -206,14 +208,32 @@ const handleUpload = () => {
 
     setDeletingFile(fileName);
     try {
-      await deleteObject(ref(storage, `users/${selectedUserUid}/${fileName}`));
-      await deleteDoc(doc(db, "users", selectedUserUid, "songs", fileName));
+      const deleteMedia = httpsCallable(functions, "adminDeleteMedia");
+      await deleteMedia({ uid: selectedUserUid, fileName });
       await fetchUserFiles(selectedUserUid);
     } catch (error) {
       console.error("Failed to delete media:", error);
-      alert("Failed to delete the media. With the preserved rules, an admin cannot delete another user's folder.");
+      alert("Failed to delete the media.");
     } finally {
       setDeletingFile(null);
+    }
+  };
+
+  const handleDeleteFolder = async () => {
+    if (role !== "admin" || !selectedUserUid) return;
+    const folderLabel = allUsers.find((user) => user.uid === selectedUserUid)?.email || selectedUserUid;
+    if (!window.confirm(`Delete all media in "${folderLabel}"? This cannot be undone.`)) return;
+
+    setDeletingFolder(true);
+    try {
+      const deleteMedia = httpsCallable(functions, "adminDeleteMedia");
+      await deleteMedia({ uid: selectedUserUid, deleteFolder: true });
+      await fetchUserFiles(selectedUserUid);
+    } catch (error) {
+      console.error("Failed to delete media folder:", error);
+      alert("Failed to delete the media folder.");
+    } finally {
+      setDeletingFolder(false);
     }
   };
 
@@ -230,12 +250,26 @@ const handleUpload = () => {
             onChange={(e) => setSelectedUserUid(e.target.value)}
             className="text-sm font-bold text-blue-600 outline-none cursor-pointer bg-transparent"
           >
+            {!allUsers.some((u) => u.uid === selectedUserUid) && selectedUserUid && (
+              <option value={selectedUserUid}>
+                {selectedUserUid === auth.currentUser?.uid ? "My Private Folder" : selectedUserUid}
+              </option>
+            )}
             {allUsers.map(u => (
               <option key={u.uid} value={u.uid}>
                 {u.uid === auth.currentUser?.uid ? "My Private Folder" : u.email}
               </option>
             ))}
           </select>
+          {role === "admin" && selectedUserUid && (
+            <button
+              onClick={handleDeleteFolder}
+              disabled={deletingFolder}
+              className="rounded-md bg-red-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-800 disabled:opacity-50"
+            >
+              {deletingFolder ? "Deleting Folder..." : "Delete Folder"}
+            </button>
+          )}
         </div>
       </div>
 

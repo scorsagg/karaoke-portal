@@ -4,6 +4,54 @@ import ytdl from "@distube/ytdl-core";
 
 admin.initializeApp();
 
+export const adminDeleteMedia = functions.https.onCall(async (data, context) => {
+    if (!context.auth) {
+        throw new functions.https.HttpsError("unauthenticated", "Sign in required.");
+    }
+
+    const callerRole = await admin.firestore()
+        .collection("users")
+        .doc(context.auth.uid)
+        .get();
+    if (!callerRole.exists || callerRole.data()?.role !== "admin") {
+        throw new functions.https.HttpsError("permission-denied", "Admin access required.");
+    }
+
+    const uid = typeof data.uid === "string" ? data.uid.trim() : "";
+    const fileName = typeof data.fileName === "string" ? data.fileName.trim() : "";
+    const deleteFolder = data.deleteFolder === true;
+    if (!uid || uid.includes("/") || (!deleteFolder && !fileName) || (!deleteFolder && fileName.includes("/"))) {
+        throw new functions.https.HttpsError("invalid-argument", "Invalid delete request.");
+    }
+
+    const bucket = admin.storage().bucket();
+    if (deleteFolder) {
+        const [files] = await bucket.getFiles({ prefix: `users/${uid}/` });
+        await Promise.all(files.map((file) => file.delete().catch((error: any) => {
+            if (error?.code !== 404) throw error;
+        })));
+
+        const metadata = await admin.firestore()
+            .collection("users")
+            .doc(uid)
+            .collection("songs")
+            .listDocuments();
+        await Promise.all(metadata.map((document) => document.delete()));
+        return { deleted: "folder", uid };
+    }
+
+    await bucket.file(`users/${uid}/${fileName}`).delete().catch((error: any) => {
+        if (error?.code !== 404) throw error;
+    });
+    await admin.firestore()
+        .collection("users")
+        .doc(uid)
+        .collection("songs")
+        .doc(fileName)
+        .delete();
+    return { deleted: "file", uid, fileName };
+});
+
 export const processVideo = functions.runWith({
     timeoutSeconds: 300,
     memory: "1GB",

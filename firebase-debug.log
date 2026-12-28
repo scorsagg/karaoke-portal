@@ -1,91 +1,48 @@
-[debug] [2026-12-27T10:24:30.277Z] ----------------------------------------------------------------------
-[debug] [2026-12-27T10:24:30.281Z] Command:       C:\Users\Srikanth\AppData\Local\fnm_multishells\55952_1798367069217\node.exe C:\Users\Srikanth\AppData\Local\fnm_multishells\55952_1798367069217\node_modules\firebase-tools\lib\bin\firebase.js emulators:start --only auth,firestore,storage
-[debug] [2026-12-27T10:24:30.281Z] CLI Version:   16.0.1
-[debug] [2026-12-27T10:24:30.282Z] Platform:      win32
-[debug] [2026-12-27T10:24:30.282Z] Node Version:  v22.24.0
-[debug] [2026-12-27T10:24:30.282Z] Detected Agent: unknown
-[debug] [2026-12-27T10:24:30.282Z] Time:          Sun Dec 27 2026 15:54:30 GMT+0530 (India Standard Time)
-[debug] [2026-12-27T10:24:30.283Z] ----------------------------------------------------------------------
+[debug] [2026-12-28T09:01:20.321Z] ----------------------------------------------------------------------
+[debug] [2026-12-28T09:01:20.325Z] Command:       C:\Users\Srikanth\AppData\Local\fnm_multishells\23676_1798448479195\node.exe C:\Users\Srikanth\AppData\Local\fnm_multishells\23676_1798448479195\node_modules\firebase-tools\lib\bin\firebase.js emulators:start --only auth,firestore,storage,functions --import=.\emulator-data --export-on-exit=.\emulator-data
+[debug] [2026-12-28T09:01:20.326Z] CLI Version:   16.0.1
+[debug] [2026-12-28T09:01:20.326Z] Platform:      win32
+[debug] [2026-12-28T09:01:20.327Z] Node Version:  v22.24.0
+[debug] [2026-12-28T09:01:20.327Z] Detected Agent: unknown
+[debug] [2026-12-28T09:01:20.327Z] Time:          Mon Dec 28 2026 14:31:20 GMT+0530 (India Standard Time)
+[debug] [2026-12-28T09:01:20.327Z] ----------------------------------------------------------------------
 [debug] 
-[debug] [2026-12-27T10:24:31.556Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
-[debug] [2026-12-27T10:24:31.556Z] > authorizing via signed-in user (scorsagg@gmail.com)
-[debug] [2026-12-27T10:24:31.643Z] Resolved Java binary from java.home: C:\Program Files\Eclipse Adoptium\jdk-25.0.5.10002-hotspot\bin\java.exe
-[debug] [2026-12-27T10:24:31.644Z] Parsed Java major version: 25
-[info] i  emulators: Starting emulators: auth, firestore, storage {"metadata":{"emulator":{"name":"hub"},"message":"Starting emulators: auth, firestore, storage"}}
-[debug] [2026-12-27T10:24:31.666Z] [logging] Logging Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
-[debug] [2026-12-27T10:24:31.666Z] [auth] Authentication Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
-[debug] [2026-12-27T10:24:31.666Z] [firestore] Firestore Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
-[debug] [2026-12-27T10:24:31.666Z] [firestore.websocket] websocket server for firestore only supports listening on one address (127.0.0.1). Not listening on ::1
-[debug] [2026-12-27T10:24:31.666Z] [storage] Storage Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
-[debug] [2026-12-27T10:24:31.667Z] assigned listening specs for emulators {"user":{"hub":[{"address":"127.0.0.1","family":"IPv4","port":4400},{"address":"::1","family":"IPv6","port":4400}],"ui":[{"address":"127.0.0.1","family":"IPv4","port":4000},{"address":"::1","family":"IPv6","port":4000}],"logging":[{"address":"127.0.0.1","family":"IPv4","port":4500}],"auth":[{"address":"127.0.0.1","family":"IPv4","port":9099}],"firestore":[{"address":"127.0.0.1","family":"IPv4","port":8080}],"firestore.websocket":[{"address":"127.0.0.1","family":"IPv4","port":9150}],"storage":[{"address":"127.0.0.1","family":"IPv4","port":9199}]},"metadata":{"message":"assigned listening specs for emulators"}}
-[debug] [2026-12-27T10:24:31.671Z] Write emulator hub locator at C:\Users\Srikanth\AppData\Local\Temp\hub-karaoke-portal-79edb.json
-[info] i  firestore: downloading cloud-firestore-emulator-v1.23.0.jar... {"metadata":{"emulator":{"name":"firestore"},"message":"downloading cloud-firestore-emulator-v1.23.0.jar..."}}
-[debug] [2026-12-27T10:24:31.700Z] >>> [apiv2][query] GET https://storage.googleapis.com/firebase-preview-drop/emulator/cloud-firestore-emulator-v1.23.0.jar 
-[debug] [2026-12-27T10:24:32.127Z] <<< [apiv2][status] GET https://storage.googleapis.com/firebase-preview-drop/emulator/cloud-firestore-emulator-v1.23.0.jar 200
-[debug] [2026-12-27T10:24:32.127Z] <<< [apiv2][body] GET https://storage.googleapis.com/firebase-preview-drop/emulator/cloud-firestore-emulator-v1.23.0.jar [stream]
-[debug] [2026-12-27T10:25:10.637Z] ----------------------------------------------------------------------
-[debug] [2026-12-27T10:25:10.640Z] Command:       C:\Users\Srikanth\AppData\Local\fnm_multishells\41004_1798367109545\node.exe C:\Users\Srikanth\AppData\Local\fnm_multishells\41004_1798367109545\node_modules\firebase-tools\lib\bin\firebase.js emulators:start --only auth,firestore,storage
-[debug] [2026-12-27T10:25:10.640Z] CLI Version:   16.0.1
-[debug] [2026-12-27T10:25:10.641Z] Platform:      win32
-[debug] [2026-12-27T10:25:10.641Z] Node Version:  v22.24.0
-[debug] [2026-12-27T10:25:10.641Z] Detected Agent: unknown
-[debug] [2026-12-27T10:25:10.641Z] Time:          Sun Dec 27 2026 15:55:10 GMT+0530 (India Standard Time)
-[debug] [2026-12-27T10:25:10.642Z] ----------------------------------------------------------------------
-[debug] 
-[debug] [2026-12-27T10:25:11.802Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
-[debug] [2026-12-27T10:25:11.803Z] > authorizing via signed-in user (scorsagg@gmail.com)
-[debug] [2026-12-27T10:25:11.902Z] Resolved Java binary from java.home: C:\Program Files\Eclipse Adoptium\jdk-25.0.5.10002-hotspot\bin\java.exe
-[debug] [2026-12-27T10:25:11.902Z] Parsed Java major version: 25
-[info] i  emulators: Starting emulators: auth, firestore, storage {"metadata":{"emulator":{"name":"hub"},"message":"Starting emulators: auth, firestore, storage"}}
-[debug] [2026-12-27T10:25:11.924Z] [logging] Logging Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
-[debug] [2026-12-27T10:25:11.925Z] [auth] Authentication Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
-[debug] [2026-12-27T10:25:11.925Z] [firestore] Firestore Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
-[debug] [2026-12-27T10:25:11.925Z] [firestore.websocket] websocket server for firestore only supports listening on one address (127.0.0.1). Not listening on ::1
-[debug] [2026-12-27T10:25:11.925Z] [storage] Storage Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
-[debug] [2026-12-27T10:25:11.925Z] assigned listening specs for emulators {"user":{"hub":[{"address":"127.0.0.1","family":"IPv4","port":4400},{"address":"::1","family":"IPv6","port":4400}],"ui":[{"address":"127.0.0.1","family":"IPv4","port":4000},{"address":"::1","family":"IPv6","port":4000}],"logging":[{"address":"127.0.0.1","family":"IPv4","port":4500}],"auth":[{"address":"127.0.0.1","family":"IPv4","port":9099}],"firestore":[{"address":"127.0.0.1","family":"IPv4","port":8080}],"firestore.websocket":[{"address":"127.0.0.1","family":"IPv4","port":9150}],"storage":[{"address":"127.0.0.1","family":"IPv4","port":9199}]},"metadata":{"message":"assigned listening specs for emulators"}}
-[debug] [2026-12-27T10:25:11.930Z] Found emulator hub locator: {"version":"16.0.1","origins":["http://127.0.0.1:4400","http://[::1]:4400"],"pid":53124}
-[debug] [2026-12-27T10:25:11.930Z] Write emulator hub locator at C:\Users\Srikanth\AppData\Local\Temp\hub-karaoke-portal-79edb.json
-[info] i  firestore: downloading cloud-firestore-emulator-v1.23.0.jar... {"metadata":{"emulator":{"name":"firestore"},"message":"downloading cloud-firestore-emulator-v1.23.0.jar..."}}
-[debug] [2026-12-27T10:25:11.956Z] >>> [apiv2][query] GET https://storage.googleapis.com/firebase-preview-drop/emulator/cloud-firestore-emulator-v1.23.0.jar 
-[debug] [2026-12-27T10:25:12.397Z] <<< [apiv2][status] GET https://storage.googleapis.com/firebase-preview-drop/emulator/cloud-firestore-emulator-v1.23.0.jar 200
-[debug] [2026-12-27T10:25:12.398Z] <<< [apiv2][body] GET https://storage.googleapis.com/firebase-preview-drop/emulator/cloud-firestore-emulator-v1.23.0.jar [stream]
-[debug] [2026-12-27T10:27:18.343Z] ----------------------------------------------------------------------
-[debug] [2026-12-27T10:27:18.347Z] Command:       C:\Users\Srikanth\AppData\Local\fnm_multishells\33244_1798367237130\node.exe C:\Users\Srikanth\AppData\Local\fnm_multishells\33244_1798367237130\node_modules\firebase-tools\lib\bin\firebase.js emulators:start --only auth,firestore,storage
-[debug] [2026-12-27T10:27:18.347Z] CLI Version:   16.0.1
-[debug] [2026-12-27T10:27:18.347Z] Platform:      win32
-[debug] [2026-12-27T10:27:18.347Z] Node Version:  v22.24.0
-[debug] [2026-12-27T10:27:18.348Z] Detected Agent: unknown
-[debug] [2026-12-27T10:27:18.348Z] Time:          Sun Dec 27 2026 15:57:18 GMT+0530 (India Standard Time)
-[debug] [2026-12-27T10:27:18.348Z] ----------------------------------------------------------------------
-[debug] 
-[debug] [2026-12-27T10:27:19.573Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
-[debug] [2026-12-27T10:27:19.574Z] > authorizing via signed-in user (scorsagg@gmail.com)
-[debug] [2026-12-27T10:27:19.673Z] Resolved Java binary from java.home: C:\Program Files\Eclipse Adoptium\jdk-25.0.5.10002-hotspot\bin\java.exe
-[debug] [2026-12-27T10:27:19.673Z] Parsed Java major version: 25
-[info] i  emulators: Starting emulators: auth, firestore, storage {"metadata":{"emulator":{"name":"hub"},"message":"Starting emulators: auth, firestore, storage"}}
-[debug] [2026-12-27T10:27:19.691Z] [logging] Logging Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
-[debug] [2026-12-27T10:27:19.691Z] [auth] Authentication Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
-[debug] [2026-12-27T10:27:19.691Z] [firestore] Firestore Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
-[debug] [2026-12-27T10:27:19.691Z] [firestore.websocket] websocket server for firestore only supports listening on one address (127.0.0.1). Not listening on ::1
-[debug] [2026-12-27T10:27:19.691Z] [storage] Storage Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
-[debug] [2026-12-27T10:27:19.692Z] assigned listening specs for emulators {"user":{"hub":[{"address":"127.0.0.1","family":"IPv4","port":4400},{"address":"::1","family":"IPv6","port":4400}],"ui":[{"address":"127.0.0.1","family":"IPv4","port":4000},{"address":"::1","family":"IPv6","port":4000}],"logging":[{"address":"127.0.0.1","family":"IPv4","port":4500}],"auth":[{"address":"127.0.0.1","family":"IPv4","port":9099}],"firestore":[{"address":"127.0.0.1","family":"IPv4","port":8080}],"firestore.websocket":[{"address":"127.0.0.1","family":"IPv4","port":9150}],"storage":[{"address":"127.0.0.1","family":"IPv4","port":9199}]},"metadata":{"message":"assigned listening specs for emulators"}}
-[debug] [2026-12-27T10:27:19.696Z] Found emulator hub locator: {"version":"16.0.1","origins":["http://127.0.0.1:4400","http://[::1]:4400"],"pid":64276}
-[debug] [2026-12-27T10:27:19.696Z] Write emulator hub locator at C:\Users\Srikanth\AppData\Local\Temp\hub-karaoke-portal-79edb.json
-[info] i  firestore: downloading cloud-firestore-emulator-v1.23.0.jar... {"metadata":{"emulator":{"name":"firestore"},"message":"downloading cloud-firestore-emulator-v1.23.0.jar..."}}
-[debug] [2026-12-27T10:27:19.717Z] >>> [apiv2][query] GET https://storage.googleapis.com/firebase-preview-drop/emulator/cloud-firestore-emulator-v1.23.0.jar 
-[debug] [2026-12-27T10:27:20.118Z] <<< [apiv2][status] GET https://storage.googleapis.com/firebase-preview-drop/emulator/cloud-firestore-emulator-v1.23.0.jar 200
-[debug] [2026-12-27T10:27:20.119Z] <<< [apiv2][body] GET https://storage.googleapis.com/firebase-preview-drop/emulator/cloud-firestore-emulator-v1.23.0.jar [stream]
-[info] i  firestore: Removing outdated emulator files: cloud-firestore-emulator-v1.21.0.jar {"metadata":{"emulator":{"name":"firestore"},"message":"Removing outdated emulator files: cloud-firestore-emulator-v1.21.0.jar"}}
-[debug] [2026-12-27T10:28:21.203Z] Ignoring unsupported arg: auto_download {"metadata":{"emulator":{"name":"firestore"},"message":"Ignoring unsupported arg: auto_download"}}
-[debug] [2026-12-27T10:28:21.203Z] Ignoring unsupported arg: single_project_mode_error {"metadata":{"emulator":{"name":"firestore"},"message":"Ignoring unsupported arg: single_project_mode_error"}}
-[debug] [2026-12-27T10:28:21.203Z] Starting Firestore Emulator with command {"binary":"C:\\Program Files\\Eclipse Adoptium\\jdk-25.0.5.10002-hotspot\\bin\\java.exe","args":["-XX:+IgnoreUnrecognizedVMOptions","-XX:UseAVX=2","-Dgoogle.cloud_firestore.debug_log_level=FINE","-Duser.language=en","-jar","C:\\Users\\Srikanth\\.cache\\firebase\\emulators\\cloud-firestore-emulator-v1.23.0.jar","--host","127.0.0.1","--port",8080,"--websocket_port",9150,"--database-edition","standard","--project_id","karaoke-portal-79edb","--rules","D:\\Srikanth\\Academics\\Python\\Karaoke Portal - All device compatible\\firestore.rules","--single_project_mode",true],"optionalArgs":["port","webchannel_port","host","rules","websocket_port","database-edition","functions_emulator","seed_from_export","project_id","single_project_mode"],"joinArgs":false,"shell":false,"port":8080} {"metadata":{"emulator":{"name":"firestore"},"message":"Starting Firestore Emulator with command {\"binary\":\"C:\\\\Program Files\\\\Eclipse Adoptium\\\\jdk-25.0.5.10002-hotspot\\\\bin\\\\java.exe\",\"args\":[\"-XX:+IgnoreUnrecognizedVMOptions\",\"-XX:UseAVX=2\",\"-Dgoogle.cloud_firestore.debug_log_level=FINE\",\"-Duser.language=en\",\"-jar\",\"C:\\\\Users\\\\Srikanth\\\\.cache\\\\firebase\\\\emulators\\\\cloud-firestore-emulator-v1.23.0.jar\",\"--host\",\"127.0.0.1\",\"--port\",8080,\"--websocket_port\",9150,\"--database-edition\",\"standard\",\"--project_id\",\"karaoke-portal-79edb\",\"--rules\",\"D:\\\\Srikanth\\\\Academics\\\\Python\\\\Karaoke Portal - All device compatible\\\\firestore.rules\",\"--single_project_mode\",true],\"optionalArgs\":[\"port\",\"webchannel_port\",\"host\",\"rules\",\"websocket_port\",\"database-edition\",\"functions_emulator\",\"seed_from_export\",\"project_id\",\"single_project_mode\"],\"joinArgs\":false,\"shell\":false,\"port\":8080}"}}
+[debug] [2026-12-28T09:01:21.590Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-28T09:01:21.591Z] > authorizing via signed-in user (scorsagg@gmail.com)
+[debug] [2026-12-28T09:01:21.677Z] Resolved Java binary from java.home: C:\Program Files\Eclipse Adoptium\jdk-25.0.5.10002-hotspot\bin\java.exe
+[debug] [2026-12-28T09:01:21.678Z] Parsed Java major version: 25
+[info] i  emulators: Starting emulators: auth, functions, firestore, storage {"metadata":{"emulator":{"name":"hub"},"message":"Starting emulators: auth, functions, firestore, storage"}}
+[debug] [2026-12-28T09:01:21.697Z] [logging] Logging Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-12-28T09:01:21.697Z] [auth] Authentication Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-12-28T09:01:21.698Z] [firestore] Firestore Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-12-28T09:01:21.698Z] [firestore.websocket] websocket server for firestore only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-12-28T09:01:21.698Z] [storage] Storage Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-12-28T09:01:21.698Z] assigned listening specs for emulators {"user":{"hub":[{"address":"127.0.0.1","family":"IPv4","port":4400},{"address":"::1","family":"IPv6","port":4400}],"ui":[{"address":"127.0.0.1","family":"IPv4","port":4000},{"address":"::1","family":"IPv6","port":4000}],"logging":[{"address":"127.0.0.1","family":"IPv4","port":4500}],"auth":[{"address":"127.0.0.1","family":"IPv4","port":9099}],"firestore":[{"address":"127.0.0.1","family":"IPv4","port":8080}],"firestore.websocket":[{"address":"127.0.0.1","family":"IPv4","port":9150}],"storage":[{"address":"127.0.0.1","family":"IPv4","port":9199}]},"metadata":{"message":"assigned listening specs for emulators"}}
+[debug] [2026-12-28T09:01:21.703Z] Found emulator hub locator: {"version":"16.0.1","origins":["http://127.0.0.1:4400","http://[::1]:4400"],"pid":30892}
+[debug] [2026-12-28T09:01:21.703Z] Write emulator hub locator at C:\Users\Srikanth\AppData\Local\Temp\hub-karaoke-portal-79edb.json
+[debug] [2026-12-28T09:01:21.721Z] [functions] Functions Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-12-28T09:01:21.721Z] [eventarc] Eventarc Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-12-28T09:01:21.721Z] [tasks] Cloud Tasks Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-12-28T09:01:21.721Z] late-assigned ports for functions and eventarc emulators {"user":{"hub":[{"address":"127.0.0.1","family":"IPv4","port":4400},{"address":"::1","family":"IPv6","port":4400}],"ui":[{"address":"127.0.0.1","family":"IPv4","port":4000},{"address":"::1","family":"IPv6","port":4000}],"logging":[{"address":"127.0.0.1","family":"IPv4","port":4500}],"auth":[{"address":"127.0.0.1","family":"IPv4","port":9099}],"firestore":[{"address":"127.0.0.1","family":"IPv4","port":8080}],"firestore.websocket":[{"address":"127.0.0.1","family":"IPv4","port":9150}],"storage":[{"address":"127.0.0.1","family":"IPv4","port":9199}],"functions":[{"address":"127.0.0.1","family":"IPv4","port":5001}],"eventarc":[{"address":"127.0.0.1","family":"IPv4","port":9299}],"tasks":[{"address":"127.0.0.1","family":"IPv4","port":9499}]},"metadata":{"message":"late-assigned ports for functions and eventarc emulators"}}
+[warn] !  functions: The following emulators are not running, calls to these services from the Functions emulator will affect production: apphosting, database, hosting, pubsub, dataconnect {"metadata":{"emulator":{"name":"functions"},"message":"The following emulators are not running, calls to these services from the Functions emulator will affect production: \u001b[1mapphosting, database, hosting, pubsub, dataconnect\u001b[22m"}}
+[warn] !  functions: Application Default Credentials detected. Non-emulated services will access production using these credentials. Be careful! {"metadata":{"emulator":{"name":"functions"},"message":"Application Default Credentials detected. Non-emulated services will access production using these credentials. Be careful!"}}
+[debug] [2026-12-28T09:01:21.744Z] Checked if tokens are valid: true, expires at: 1798449482222
+[debug] [2026-12-28T09:01:21.744Z] Checked if tokens are valid: true, expires at: 1798449482222
+[debug] [2026-12-28T09:01:21.746Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/karaoke-portal-79edb/adminSdkConfig [none]
+[debug] [2026-12-28T09:01:21.746Z] >>> [apiv2][(partial)header] GET https://firebase.googleapis.com/v1beta1/projects/karaoke-portal-79edb/adminSdkConfig  x-goog-user-project=karaoke-portal-79edb
+[debug] [2026-12-28T09:01:22.566Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/karaoke-portal-79edb/adminSdkConfig 200
+[debug] [2026-12-28T09:01:22.566Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/karaoke-portal-79edb/adminSdkConfig {"projectId":"karaoke-portal-79edb","storageBucket":"karaoke-portal-79edb.firebasestorage.app"}
+[info] i  firestore: Importing data from D:\Srikanth\Academics\Python\Karaoke Portal - All device compatible\emulator-data\firestore_export\firestore_export.overall_export_metadata {"metadata":{"emulator":{"name":"firestore"},"message":"Importing data from D:\\Srikanth\\Academics\\Python\\Karaoke Portal - All device compatible\\emulator-data\\firestore_export\\firestore_export.overall_export_metadata"}}
+[debug] [2026-12-28T09:01:22.592Z] Ignoring unsupported arg: auto_download {"metadata":{"emulator":{"name":"firestore"},"message":"Ignoring unsupported arg: auto_download"}}
+[debug] [2026-12-28T09:01:22.593Z] Ignoring unsupported arg: single_project_mode_error {"metadata":{"emulator":{"name":"firestore"},"message":"Ignoring unsupported arg: single_project_mode_error"}}
+[debug] [2026-12-28T09:01:22.593Z] Starting Firestore Emulator with command {"binary":"C:\\Program Files\\Eclipse Adoptium\\jdk-25.0.5.10002-hotspot\\bin\\java.exe","args":["-XX:+IgnoreUnrecognizedVMOptions","-XX:UseAVX=2","-Dgoogle.cloud_firestore.debug_log_level=FINE","-Duser.language=en","-jar","C:\\Users\\Srikanth\\.cache\\firebase\\emulators\\cloud-firestore-emulator-v1.23.0.jar","--host","127.0.0.1","--port",8080,"--websocket_port",9150,"--database-edition","standard","--project_id","karaoke-portal-79edb","--seed_from_export","D:\\Srikanth\\Academics\\Python\\Karaoke Portal - All device compatible\\emulator-data\\firestore_export\\firestore_export.overall_export_metadata","--rules","D:\\Srikanth\\Academics\\Python\\Karaoke Portal - All device compatible\\firestore.rules","--single_project_mode",true,"--functions_emulator","127.0.0.1:5001"],"optionalArgs":["port","webchannel_port","host","rules","websocket_port","database-edition","functions_emulator","seed_from_export","project_id","single_project_mode"],"joinArgs":false,"shell":false,"port":8080} {"metadata":{"emulator":{"name":"firestore"},"message":"Starting Firestore Emulator with command {\"binary\":\"C:\\\\Program Files\\\\Eclipse Adoptium\\\\jdk-25.0.5.10002-hotspot\\\\bin\\\\java.exe\",\"args\":[\"-XX:+IgnoreUnrecognizedVMOptions\",\"-XX:UseAVX=2\",\"-Dgoogle.cloud_firestore.debug_log_level=FINE\",\"-Duser.language=en\",\"-jar\",\"C:\\\\Users\\\\Srikanth\\\\.cache\\\\firebase\\\\emulators\\\\cloud-firestore-emulator-v1.23.0.jar\",\"--host\",\"127.0.0.1\",\"--port\",8080,\"--websocket_port\",9150,\"--database-edition\",\"standard\",\"--project_id\",\"karaoke-portal-79edb\",\"--seed_from_export\",\"D:\\\\Srikanth\\\\Academics\\\\Python\\\\Karaoke Portal - All device compatible\\\\emulator-data\\\\firestore_export\\\\firestore_export.overall_export_metadata\",\"--rules\",\"D:\\\\Srikanth\\\\Academics\\\\Python\\\\Karaoke Portal - All device compatible\\\\firestore.rules\",\"--single_project_mode\",true,\"--functions_emulator\",\"127.0.0.1:5001\"],\"optionalArgs\":[\"port\",\"webchannel_port\",\"host\",\"rules\",\"websocket_port\",\"database-edition\",\"functions_emulator\",\"seed_from_export\",\"project_id\",\"single_project_mode\"],\"joinArgs\":false,\"shell\":false,\"port\":8080}"}}
 [info] i  firestore: Firestore Emulator logging to firestore-debug.log {"metadata":{"emulator":{"name":"firestore"},"message":"Firestore Emulator logging to \u001b[1mfirestore-debug.log\u001b[22m"}}
-[debug] [2026-12-27T10:28:22.393Z] Dec 27, 2026 3:58:22 PM com.google.cloud.datastore.emulator.firestore.websocket.WebSocketServer start
+[debug] [2026-12-28T09:01:36.728Z] Dec 28, 2026 2:31:36 PM com.google.cloud.datastore.emulator.firestore.websocket.WebSocketServer start
 INFO: Started WebSocket server on ws://127.0.0.1:9150
- {"metadata":{"emulator":{"name":"firestore"},"message":"Dec 27, 2026 3:58:22 PM com.google.cloud.datastore.emulator.firestore.websocket.WebSocketServer start\r\nINFO: Started WebSocket server on ws://127.0.0.1:9150\r\n"}}
-[debug] [2026-12-27T10:28:22.482Z] 
-API endpoint: http:// {"metadata":{"emulator":{"name":"firestore"},"message":"\nAPI endpoint: http://"}}
-[debug] [2026-12-27T10:28:22.482Z] 127.0.0.1:8080
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Dec 28, 2026 2:31:36 PM com.google.cloud.datastore.emulator.firestore.websocket.WebSocketServer start\r\nINFO: Started WebSocket server on ws://127.0.0.1:9150\r\n"}}
+[debug] [2026-12-28T09:01:36.818Z] 
+API endpoint: http://127.0.0.1:8080 {"metadata":{"emulator":{"name":"firestore"},"message":"\nAPI endpoint: http://127.0.0.1:8080"}}
+[debug] [2026-12-28T09:01:36.818Z] 
 Database Edition: STANDARD
 Database Mode: CLOUD_FIRESTORE
 
@@ -100,170 +57,67 @@ If you are running a Firestore in Datastore Mode project, run:
 Note: Support for Datastore Mode is in preview. If you encounter any bugs please file at https://github.com/firebase/firebase-tools/issues.
 Dev App Server is now running.
 
- {"metadata":{"emulator":{"name":"firestore"},"message":"127.0.0.1:8080\nDatabase Edition: STANDARD\nDatabase Mode: CLOUD_FIRESTORE\n\nIf you are using a library that supports the FIRESTORE_EMULATOR_HOST environment variable, run:\r\n\n   export FIRESTORE_EMULATOR_HOST=127.0.0.1:8080\n\nIf you are running a Firestore in Datastore Mode project, run:\r\n\n   export DATASTORE_EMULATOR_HOST=127.0.0.1:8080\n\nNote: Support for Datastore Mode is in preview. If you encounter any bugs please file at https://github.com/firebase/firebase-tools/issues.\r\nDev App Server is now running.\n\r\n"}}
+ {"metadata":{"emulator":{"name":"firestore"},"message":"\nDatabase Edition: STANDARD\nDatabase Mode: CLOUD_FIRESTORE\n\nIf you are using a library that supports the FIRESTORE_EMULATOR_HOST environment variable, run:\r\n\n   export FIRESTORE_EMULATOR_HOST=127.0.0.1:8080\n\nIf you are running a Firestore in Datastore Mode project, run:\r\n\n   export DATASTORE_EMULATOR_HOST=127.0.0.1:8080\n\nNote: Support for Datastore Mode is in preview. If you encounter any bugs please file at https://github.com/firebase/firebase-tools/issues.\r\nDev App Server is now running.\n\r\n"}}
 [info] +  firestore: Firestore Emulator was started in standard edition. {"metadata":{"emulator":{"name":"firestore"},"message":"Firestore Emulator was started in standard edition."}}
 [info] +  firestore: Firestore Emulator UI websocket is running on 9150. {"metadata":{"emulator":{"name":"firestore"},"message":"Firestore Emulator UI websocket is running on 9150."}}
-[debug] [2026-12-27T10:28:22.961Z] Ignoring unsupported arg: port {"metadata":{"emulator":{"name":"storage"},"message":"Ignoring unsupported arg: port"}}
+[info] i  auth: Importing config from D:\Srikanth\Academics\Python\Karaoke Portal - All device compatible\emulator-data\auth_export\config.json {"metadata":{"emulator":{"name":"auth"},"message":"Importing config from D:\\Srikanth\\Academics\\Python\\Karaoke Portal - All device compatible\\emulator-data\\auth_export\\config.json"}}
+[info] i  auth: Importing accounts from D:\Srikanth\Academics\Python\Karaoke Portal - All device compatible\emulator-data\auth_export\accounts.json {"metadata":{"emulator":{"name":"auth"},"message":"Importing accounts from D:\\Srikanth\\Academics\\Python\\Karaoke Portal - All device compatible\\emulator-data\\auth_export\\accounts.json"}}
+[debug] [2026-12-28T09:01:37.555Z] Ignoring unsupported arg: port {"metadata":{"emulator":{"name":"storage"},"message":"Ignoring unsupported arg: port"}}
 [warn] !  Unexpected rules runtime error: WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
 WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/C:/Users/Srikanth/.cache/firebase/emulators/cloud-storage-rules-runtime-v1.1.3.jar)
 WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
 WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
  {"metadata":{"emulator":{"name":"storage"},"message":"Unexpected rules runtime error: WARNING: A terminally deprecated method in sun.misc.Unsafe has been called\nWARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/C:/Users/Srikanth/.cache/firebase/emulators/cloud-storage-rules-runtime-v1.1.3.jar)\nWARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor\nWARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release\r\n"}}
-[debug] [2026-12-27T10:28:23.812Z] Temp file directory for storage emulator: C:\Users\Srikanth\AppData\Local\Temp/firebase/storage/blobs {"metadata":{"emulator":{"name":"storage"},"message":"Temp file directory for storage emulator: C:\\Users\\Srikanth\\AppData\\Local\\Temp/firebase/storage/blobs"}}
-[info] i  ui: downloading ui-v1.15.1.zip... {"metadata":{"emulator":{"name":"ui"},"message":"downloading ui-v1.15.1.zip..."}}
-[debug] [2026-12-27T10:28:23.824Z] >>> [apiv2][query] GET https://storage.googleapis.com/firebase-preview-drop/emulator/ui-v1.15.1.zip 
-[debug] [2026-12-27T10:28:24.072Z] <<< [apiv2][status] GET https://storage.googleapis.com/firebase-preview-drop/emulator/ui-v1.15.1.zip 200
-[debug] [2026-12-27T10:28:24.072Z] <<< [apiv2][body] GET https://storage.googleapis.com/firebase-preview-drop/emulator/ui-v1.15.1.zip [stream]
-[debug] [2026-12-27T10:28:25.502Z] Data is 3641267
-[debug] [2026-12-27T10:28:25.502Z] [unzip] Entry: client/ (compressed_size=0 bytes, uncompressed_size=0 bytes)
-[debug] [2026-12-27T10:28:25.503Z] [unzip] Processing entry: client\
-[debug] [2026-12-27T10:28:25.503Z] [unzip] mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\
-[debug] [2026-12-27T10:28:25.504Z] [unzip] Entry: client/android-chrome-512x512.png (compressed_size=5369 bytes, uncompressed_size=5411 bytes)
-[debug] [2026-12-27T10:28:25.504Z] [unzip] Processing entry: client\android-chrome-512x512.png
-[debug] [2026-12-27T10:28:25.504Z] [unzip] else mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client
-[debug] [2026-12-27T10:28:25.504Z] [unzip] deflating: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\android-chrome-512x512.png
-[debug] [2026-12-27T10:28:25.508Z] [unzip] Entry: client/safari-pinned-tab.svg (compressed_size=1433 bytes, uncompressed_size=2611 bytes)
-[debug] [2026-12-27T10:28:25.508Z] [unzip] Processing entry: client\safari-pinned-tab.svg
-[debug] [2026-12-27T10:28:25.508Z] [unzip] else mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client
-[debug] [2026-12-27T10:28:25.509Z] [unzip] deflating: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\safari-pinned-tab.svg
-[debug] [2026-12-27T10:28:25.510Z] [unzip] Entry: client/robots.txt (compressed_size=26 bytes, uncompressed_size=26 bytes)
-[debug] [2026-12-27T10:28:25.510Z] [unzip] Processing entry: client\robots.txt
-[debug] [2026-12-27T10:28:25.510Z] [unzip] else mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client
-[debug] [2026-12-27T10:28:25.511Z] [unzip] Writing file: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\robots.txt
-[debug] [2026-12-27T10:28:25.512Z] [unzip] Entry: client/android-chrome-192x192.png (compressed_size=2684 bytes, uncompressed_size=2684 bytes)
-[debug] [2026-12-27T10:28:25.512Z] [unzip] Processing entry: client\android-chrome-192x192.png
-[debug] [2026-12-27T10:28:25.512Z] [unzip] else mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client
-[debug] [2026-12-27T10:28:25.513Z] [unzip] Writing file: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\android-chrome-192x192.png
-[debug] [2026-12-27T10:28:25.513Z] [unzip] Entry: client/index.html (compressed_size=1361 bytes, uncompressed_size=3071 bytes)
-[debug] [2026-12-27T10:28:25.513Z] [unzip] Processing entry: client\index.html
-[debug] [2026-12-27T10:28:25.513Z] [unzip] else mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client
-[debug] [2026-12-27T10:28:25.514Z] [unzip] deflating: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\index.html
-[debug] [2026-12-27T10:28:25.515Z] [unzip] Entry: client/manifest.json (compressed_size=245 bytes, uncompressed_size=551 bytes)
-[debug] [2026-12-27T10:28:25.515Z] [unzip] Processing entry: client\manifest.json
-[debug] [2026-12-27T10:28:25.515Z] [unzip] else mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client
-[debug] [2026-12-27T10:28:25.516Z] [unzip] deflating: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\manifest.json
-[debug] [2026-12-27T10:28:25.519Z] [unzip] Entry: client/browserconfig.xml (compressed_size=491 bytes, uncompressed_size=822 bytes)
-[debug] [2026-12-27T10:28:25.519Z] [unzip] Processing entry: client\browserconfig.xml
-[debug] [2026-12-27T10:28:25.519Z] [unzip] else mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client
-[debug] [2026-12-27T10:28:25.520Z] [unzip] deflating: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\browserconfig.xml
-[debug] [2026-12-27T10:28:25.521Z] [unzip] Entry: client/assets/ (compressed_size=0 bytes, uncompressed_size=0 bytes)
-[debug] [2026-12-27T10:28:25.522Z] [unzip] Processing entry: client\assets\
-[debug] [2026-12-27T10:28:25.522Z] [unzip] mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\
-[debug] [2026-12-27T10:28:25.522Z] [unzip] Entry: client/assets/extensions/ (compressed_size=0 bytes, uncompressed_size=0 bytes)
-[debug] [2026-12-27T10:28:25.522Z] [unzip] Processing entry: client\assets\extensions\
-[debug] [2026-12-27T10:28:25.522Z] [unzip] mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\extensions\
-[debug] [2026-12-27T10:28:25.523Z] [unzip] Entry: client/assets/extensions/default-extension.png (compressed_size=1646 bytes, uncompressed_size=1657 bytes)
-[debug] [2026-12-27T10:28:25.523Z] [unzip] Processing entry: client\assets\extensions\default-extension.png
-[debug] [2026-12-27T10:28:25.523Z] [unzip] else mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\extensions
-[debug] [2026-12-27T10:28:25.523Z] [unzip] deflating: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\extensions\default-extension.png
-[debug] [2026-12-27T10:28:25.529Z] [unzip] Entry: client/assets/index-BPfdN9-o.js (compressed_size=586035 bytes, uncompressed_size=2115018 bytes)
-[debug] [2026-12-27T10:28:25.530Z] [unzip] Processing entry: client\assets\index-BPfdN9-o.js
-[debug] [2026-12-27T10:28:25.530Z] [unzip] else mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets
-[debug] [2026-12-27T10:28:25.530Z] [unzip] deflating: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\index-BPfdN9-o.js
-[debug] [2026-12-27T10:28:25.544Z] [unzip] Entry: client/assets/index-Br0Bmbsm.css (compressed_size=36379 bytes, uncompressed_size=300112 bytes)
-[debug] [2026-12-27T10:28:25.545Z] [unzip] Processing entry: client\assets\index-Br0Bmbsm.css
-[debug] [2026-12-27T10:28:25.545Z] [unzip] else mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets
-[debug] [2026-12-27T10:28:25.545Z] [unzip] deflating: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\index-Br0Bmbsm.css
-[debug] [2026-12-27T10:28:25.548Z] [unzip] Entry: client/assets/img/ (compressed_size=0 bytes, uncompressed_size=0 bytes)
-[debug] [2026-12-27T10:28:25.548Z] [unzip] Processing entry: client\assets\img\
-[debug] [2026-12-27T10:28:25.548Z] [unzip] mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\img\
-[debug] [2026-12-27T10:28:25.549Z] [unzip] Entry: client/assets/img/database.png (compressed_size=29449 bytes, uncompressed_size=29988 bytes)
-[debug] [2026-12-27T10:28:25.549Z] [unzip] Processing entry: client\assets\img\database.png
-[debug] [2026-12-27T10:28:25.549Z] [unzip] else mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\img
-[debug] [2026-12-27T10:28:25.549Z] [unzip] deflating: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\img\database.png
-[debug] [2026-12-27T10:28:25.551Z] [unzip] Entry: client/assets/provider-icons/ (compressed_size=0 bytes, uncompressed_size=0 bytes)
-[debug] [2026-12-27T10:28:25.551Z] [unzip] Processing entry: client\assets\provider-icons\
-[debug] [2026-12-27T10:28:25.551Z] [unzip] mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\provider-icons\
-[debug] [2026-12-27T10:28:25.552Z] [unzip] Entry: client/assets/provider-icons/auth_service_saml.svg (compressed_size=575 bytes, uncompressed_size=1226 bytes)
-[debug] [2026-12-27T10:28:25.552Z] [unzip] Processing entry: client\assets\provider-icons\auth_service_saml.svg
-[debug] [2026-12-27T10:28:25.552Z] [unzip] else mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\provider-icons
-[debug] [2026-12-27T10:28:25.552Z] [unzip] deflating: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\provider-icons\auth_service_saml.svg
-[debug] [2026-12-27T10:28:25.553Z] [unzip] Entry: client/assets/provider-icons/auth_service_facebook.svg (compressed_size=289 bytes, uncompressed_size=457 bytes)
-[debug] [2026-12-27T10:28:25.553Z] [unzip] Processing entry: client\assets\provider-icons\auth_service_facebook.svg
-[debug] [2026-12-27T10:28:25.553Z] [unzip] else mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\provider-icons
-[debug] [2026-12-27T10:28:25.554Z] [unzip] deflating: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\provider-icons\auth_service_facebook.svg
-[debug] [2026-12-27T10:28:25.555Z] [unzip] Entry: client/assets/provider-icons/auth_service_mslive.svg (compressed_size=203 bytes, uncompressed_size=378 bytes)
-[debug] [2026-12-27T10:28:25.555Z] [unzip] Processing entry: client\assets\provider-icons\auth_service_mslive.svg
-[debug] [2026-12-27T10:28:25.555Z] [unzip] else mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\provider-icons
-[debug] [2026-12-27T10:28:25.555Z] [unzip] deflating: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\provider-icons\auth_service_mslive.svg
-[debug] [2026-12-27T10:28:25.556Z] [unzip] Entry: client/assets/provider-icons/auth_service_phone.svg (compressed_size=261 bytes, uncompressed_size=414 bytes)
-[debug] [2026-12-27T10:28:25.556Z] [unzip] Processing entry: client\assets\provider-icons\auth_service_phone.svg
-[debug] [2026-12-27T10:28:25.556Z] [unzip] else mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\provider-icons
-[debug] [2026-12-27T10:28:25.557Z] [unzip] deflating: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\provider-icons\auth_service_phone.svg
-[debug] [2026-12-27T10:28:25.558Z] [unzip] Entry: client/assets/provider-icons/auth_service_oidc.svg (compressed_size=414 bytes, uncompressed_size=858 bytes)
-[debug] [2026-12-27T10:28:25.558Z] [unzip] Processing entry: client\assets\provider-icons\auth_service_oidc.svg
-[debug] [2026-12-27T10:28:25.558Z] [unzip] else mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\provider-icons
-[debug] [2026-12-27T10:28:25.558Z] [unzip] deflating: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\provider-icons\auth_service_oidc.svg
-[debug] [2026-12-27T10:28:25.559Z] [unzip] Entry: client/assets/provider-icons/auth_service_game_center.svg (compressed_size=991 bytes, uncompressed_size=3921 bytes)
-[debug] [2026-12-27T10:28:25.559Z] [unzip] Processing entry: client\assets\provider-icons\auth_service_game_center.svg
-[debug] [2026-12-27T10:28:25.559Z] [unzip] else mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\provider-icons
-[debug] [2026-12-27T10:28:25.560Z] [unzip] deflating: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\provider-icons\auth_service_game_center.svg
-[debug] [2026-12-27T10:28:25.561Z] [unzip] Entry: client/assets/provider-icons/auth_service_yahoo.svg (compressed_size=577 bytes, uncompressed_size=1182 bytes)
-[debug] [2026-12-27T10:28:25.561Z] [unzip] Processing entry: client\assets\provider-icons\auth_service_yahoo.svg
-[debug] [2026-12-27T10:28:25.561Z] [unzip] else mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\provider-icons
-[debug] [2026-12-27T10:28:25.562Z] [unzip] deflating: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\provider-icons\auth_service_yahoo.svg
-[debug] [2026-12-27T10:28:25.563Z] [unzip] Entry: client/assets/provider-icons/auth_service_play_games.svg (compressed_size=565 bytes, uncompressed_size=1173 bytes)
-[debug] [2026-12-27T10:28:25.563Z] [unzip] Processing entry: client\assets\provider-icons\auth_service_play_games.svg
-[debug] [2026-12-27T10:28:25.563Z] [unzip] else mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\provider-icons
-[debug] [2026-12-27T10:28:25.564Z] [unzip] deflating: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\provider-icons\auth_service_play_games.svg
-[debug] [2026-12-27T10:28:25.565Z] [unzip] Entry: client/assets/provider-icons/auth_service_google.svg (compressed_size=409 bytes, uncompressed_size=720 bytes)
-[debug] [2026-12-27T10:28:25.566Z] [unzip] Processing entry: client\assets\provider-icons\auth_service_google.svg
-[debug] [2026-12-27T10:28:25.566Z] [unzip] else mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\provider-icons
-[debug] [2026-12-27T10:28:25.566Z] [unzip] deflating: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\provider-icons\auth_service_google.svg
-[debug] [2026-12-27T10:28:25.567Z] [unzip] Entry: client/assets/provider-icons/auth_service_twitter.svg (compressed_size=444 bytes, uncompressed_size=751 bytes)
-[debug] [2026-12-27T10:28:25.568Z] [unzip] Processing entry: client\assets\provider-icons\auth_service_twitter.svg
-[debug] [2026-12-27T10:28:25.568Z] [unzip] else mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\provider-icons
-[debug] [2026-12-27T10:28:25.568Z] [unzip] deflating: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\provider-icons\auth_service_twitter.svg
-[debug] [2026-12-27T10:28:25.569Z] [unzip] Entry: client/assets/provider-icons/auth_service_github.svg (compressed_size=466 bytes, uncompressed_size=838 bytes)
-[debug] [2026-12-27T10:28:25.569Z] [unzip] Processing entry: client\assets\provider-icons\auth_service_github.svg
-[debug] [2026-12-27T10:28:25.569Z] [unzip] else mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\provider-icons
-[debug] [2026-12-27T10:28:25.569Z] [unzip] deflating: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\provider-icons\auth_service_github.svg
-[debug] [2026-12-27T10:28:25.572Z] [unzip] Entry: client/assets/provider-icons/auth_service_apple.svg (compressed_size=230 bytes, uncompressed_size=334 bytes)
-[debug] [2026-12-27T10:28:25.572Z] [unzip] Processing entry: client\assets\provider-icons\auth_service_apple.svg
-[debug] [2026-12-27T10:28:25.572Z] [unzip] else mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\provider-icons
-[debug] [2026-12-27T10:28:25.573Z] [unzip] deflating: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\provider-icons\auth_service_apple.svg
-[debug] [2026-12-27T10:28:25.574Z] [unzip] Entry: client/assets/provider-icons/auth_service_email.svg (compressed_size=228 bytes, uncompressed_size=326 bytes)
-[debug] [2026-12-27T10:28:25.575Z] [unzip] Processing entry: client\assets\provider-icons\auth_service_email.svg
-[debug] [2026-12-27T10:28:25.575Z] [unzip] else mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\provider-icons
-[debug] [2026-12-27T10:28:25.576Z] [unzip] deflating: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\provider-icons\auth_service_email.svg
-[debug] [2026-12-27T10:28:25.577Z] [unzip] Entry: client/assets/index-BPfdN9-o.js.map (compressed_size=2461679 bytes, uncompressed_size=10545422 bytes)
-[debug] [2026-12-27T10:28:25.577Z] [unzip] Processing entry: client\assets\index-BPfdN9-o.js.map
-[debug] [2026-12-27T10:28:25.577Z] [unzip] else mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets
-[debug] [2026-12-27T10:28:25.577Z] [unzip] deflating: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\assets\index-BPfdN9-o.js.map
-[debug] [2026-12-27T10:28:25.635Z] [unzip] Entry: client/apple-touch-icon.png (compressed_size=2123 bytes, uncompressed_size=2152 bytes)
-[debug] [2026-12-27T10:28:25.635Z] [unzip] Processing entry: client\apple-touch-icon.png
-[debug] [2026-12-27T10:28:25.635Z] [unzip] else mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client
-[debug] [2026-12-27T10:28:25.635Z] [unzip] deflating: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\apple-touch-icon.png
-[debug] [2026-12-27T10:28:25.636Z] [unzip] Entry: client/favicon.ico (compressed_size=2933 bytes, uncompressed_size=13294 bytes)
-[debug] [2026-12-27T10:28:25.636Z] [unzip] Processing entry: client\favicon.ico
-[debug] [2026-12-27T10:28:25.636Z] [unzip] else mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client
-[debug] [2026-12-27T10:28:25.637Z] [unzip] deflating: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\favicon.ico
-[debug] [2026-12-27T10:28:25.639Z] [unzip] Entry: client/favicon-16x16.png (compressed_size=293 bytes, uncompressed_size=293 bytes)
-[debug] [2026-12-27T10:28:25.639Z] [unzip] Processing entry: client\favicon-16x16.png
-[debug] [2026-12-27T10:28:25.639Z] [unzip] else mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client
-[debug] [2026-12-27T10:28:25.639Z] [unzip] Writing file: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\favicon-16x16.png
-[debug] [2026-12-27T10:28:25.640Z] [unzip] Entry: client/mstile-150x150.png (compressed_size=2034 bytes, uncompressed_size=2034 bytes)
-[debug] [2026-12-27T10:28:25.640Z] [unzip] Processing entry: client\mstile-150x150.png
-[debug] [2026-12-27T10:28:25.640Z] [unzip] else mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client
-[debug] [2026-12-27T10:28:25.641Z] [unzip] Writing file: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\mstile-150x150.png
-[debug] [2026-12-27T10:28:25.643Z] [unzip] Entry: client/favicon-32x32.png (compressed_size=475 bytes, uncompressed_size=475 bytes)
-[debug] [2026-12-27T10:28:25.643Z] [unzip] Processing entry: client\favicon-32x32.png
-[debug] [2026-12-27T10:28:25.643Z] [unzip] else mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client
-[debug] [2026-12-27T10:28:25.644Z] [unzip] Writing file: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\client\favicon-32x32.png
-[debug] [2026-12-27T10:28:25.645Z] [unzip] Entry: server/ (compressed_size=0 bytes, uncompressed_size=0 bytes)
-[debug] [2026-12-27T10:28:25.645Z] [unzip] Processing entry: server\
-[debug] [2026-12-27T10:28:25.645Z] [unzip] mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\server\
-[debug] [2026-12-27T10:28:25.649Z] [unzip] Entry: server/server.mjs.map (compressed_size=216127 bytes, uncompressed_size=939541 bytes)
-[debug] [2026-12-27T10:28:25.650Z] [unzip] Processing entry: server\server.mjs.map
-[debug] [2026-12-27T10:28:25.650Z] [unzip] else mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\server
-[debug] [2026-12-27T10:28:25.651Z] [unzip] deflating: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\server\server.mjs.map
-[debug] [2026-12-27T10:28:25.657Z] [unzip] Entry: server/server.mjs (compressed_size=277383 bytes, uncompressed_size=943665 bytes)
-[debug] [2026-12-27T10:28:25.657Z] [unzip] Processing entry: server\server.mjs
-[debug] [2026-12-27T10:28:25.657Z] [unzip] else mkdir: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\server
-[debug] [2026-12-27T10:28:25.657Z] [unzip] deflating: C:\Users\Srikanth\.cache\firebase\emulators\ui-v1.15.1\server\server.mjs
-[info] i  ui: Removing outdated emulator files: ui-v1.15.0 {"metadata":{"emulator":{"name":"ui"},"message":"Removing outdated emulator files: ui-v1.15.0"}}
-[info] i  ui: Removing outdated emulator files: ui-v1.15.0.zip {"metadata":{"emulator":{"name":"ui"},"message":"Removing outdated emulator files: ui-v1.15.0.zip"}}
-[debug] [2026-12-27T10:28:25.683Z] Could not find VSCode notification endpoint: TypeError: fetch failed. If you are not running the Firebase SQL Connect VSCode extension, this is expected and not an issue.
+[debug] [2026-12-28T09:01:38.445Z] Temp file directory for storage emulator: C:\Users\Srikanth\AppData\Local\Temp/firebase/storage/blobs {"metadata":{"emulator":{"name":"storage"},"message":"Temp file directory for storage emulator: C:\\Users\\Srikanth\\AppData\\Local\\Temp/firebase/storage/blobs"}}
+[info] i  functions: Watching "D:\Srikanth\Academics\Python\Karaoke Portal - All device compatible\functions" for Cloud Functions... {"metadata":{"emulator":{"name":"functions"},"message":"Watching \"D:\\Srikanth\\Academics\\Python\\Karaoke Portal - All device compatible\\functions\" for Cloud Functions..."}}
+[debug] [2026-12-28T09:01:38.496Z] Validating nodejs source
+[debug] [2026-12-28T09:01:39.304Z] > [functions] package.json contents: {
+  "name": "functions",
+  "scripts": {
+    "lint": "eslint .",
+    "build": "tsc",
+    "build:watch": "tsc --watch",
+    "serve": "npm run build && firebase emulators:start --only functions",
+    "shell": "npm run build && firebase functions:shell",
+    "start": "npm run shell",
+    "deploy": "firebase deploy --only functions",
+    "logs": "firebase functions:log"
+  },
+  "engines": {
+    "node": "22"
+  },
+  "main": "lib/index.js",
+  "dependencies": {
+    "@distube/ytdl-core": "^4.16.12",
+    "firebase-admin": "^13.6.0",
+    "firebase-functions": "^7.4.1"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^5.12.0",
+    "@typescript-eslint/parser": "^5.12.0",
+    "eslint": "^8.9.0",
+    "eslint-config-google": "^0.14.0",
+    "eslint-plugin-import": "^2.25.4",
+    "firebase-functions-test": "^3.4.1",
+    "typescript": "^6.0.0"
+  },
+  "private": true
+}
+[debug] [2026-12-28T09:01:39.304Z] Building nodejs source
+[debug] [2026-12-28T09:01:39.304Z] Failed to find version of module node: reached end of search path D:\Srikanth\Academics\Python\Karaoke Portal - All device compatible\functions\node_modules
+[info] +  functions: Using node@22 from host. 
+[debug] [2026-12-28T09:01:39.306Z] Could not find functions.yaml. Must use http discovery
+[debug] [2026-12-28T09:01:39.311Z] Found firebase-functions binary at 'D:\Srikanth\Academics\Python\Karaoke Portal - All device compatible\functions\node_modules\.bin\firebase-functions'
+[info] Serving at port 8254
+
+[debug] [2026-12-28T09:01:40.084Z] Got response from /__/functions.yaml {"specVersion":"v1alpha1","endpoints":{"adminDeleteMedia":{"platform":"gcfv1","labels":{},"availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"serviceAccountEmail":null,"vpc":null,"secretEnvironmentVariables":null,"callableTrigger":{},"entryPoint":"adminDeleteMedia"},"processVideo":{"platform":"gcfv1","availableMemoryMb":1024,"timeoutSeconds":300,"minInstances":null,"maxInstances":10,"ingressSettings":null,"serviceAccountEmail":null,"vpc":null,"secretEnvironmentVariables":null,"httpsTrigger":{},"entryPoint":"processVideo"}},"extensions":{},"requiredAPIs":[]}
+[debug] [2026-12-28T09:01:40.371Z] Dec 28, 2026 2:31:40 PM com.google.cloud.datastore.emulator.firestore.websocket.WebSocketChannelHandler initChannel
+INFO: Connected to new websocket client
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Dec 28, 2026 2:31:40 PM com.google.cloud.datastore.emulator.firestore.websocket.WebSocketChannelHandler initChannel\r\nINFO: Connected to new websocket client\r\n"}}
+[info] +  functions: Loaded functions definitions from source: adminDeleteMedia, processVideo. {"metadata":{"emulator":{"name":"functions"},"message":"Loaded functions definitions from source: adminDeleteMedia, processVideo."}}
+[info] +  functions[us-central1-adminDeleteMedia]: http function initialized (http://127.0.0.1:5001/karaoke-portal-79edb/us-central1/adminDeleteMedia). {"metadata":{"emulator":{"name":"functions"},"message":"\u001b[1mhttp\u001b[22m function initialized (http://127.0.0.1:5001/karaoke-portal-79edb/us-central1/adminDeleteMedia)."}}
+[info] +  functions[us-central1-processVideo]: http function initialized (http://127.0.0.1:5001/karaoke-portal-79edb/us-central1/processVideo). {"metadata":{"emulator":{"name":"functions"},"message":"\u001b[1mhttp\u001b[22m function initialized (http://127.0.0.1:5001/karaoke-portal-79edb/us-central1/processVideo)."}}
+[debug] [2026-12-28T09:01:43.133Z] Could not find VSCode notification endpoint: TypeError: fetch failed. If you are not running the Firebase SQL Connect VSCode extension, this is expected and not an issue.
 [info] 
 ┌─────────────────────────────────────────────────────────────┐
 │ ✔  All emulators ready! It is now safe to connect your app. │
@@ -275,6 +129,8 @@ WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
 ├────────────────┼────────────────┼─────────────────────────────────┤
 │ Authentication │ 127.0.0.1:9099 │ http://127.0.0.1:4000/auth      │
 ├────────────────┼────────────────┼─────────────────────────────────┤
+│ Functions      │ 127.0.0.1:5001 │ http://127.0.0.1:4000/functions │
+├────────────────┼────────────────┼─────────────────────────────────┤
 │ Firestore      │ 127.0.0.1:8080 │ http://127.0.0.1:4000/firestore │
 ├────────────────┼────────────────┼─────────────────────────────────┤
 │ Storage        │ 127.0.0.1:9199 │ http://127.0.0.1:4000/storage   │
@@ -284,15 +140,98 @@ WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
 
 Issues? Report them at https://github.com/firebase/firebase-tools/issues and attach the *-debug.log files.
  
-[debug] [2026-12-27T10:28:31.611Z] Dec 27, 2026 3:58:31 PM com.google.cloud.datastore.emulator.firestore.websocket.WebSocketChannelHandler initChannel
-INFO: Connected to new websocket client
- {"metadata":{"emulator":{"name":"firestore"},"message":"Dec 27, 2026 3:58:31 PM com.google.cloud.datastore.emulator.firestore.websocket.WebSocketChannelHandler initChannel\r\nINFO: Connected to new websocket client\r\n"}}
-[debug] [2026-12-27T10:28:39.518Z] Dec 27, 2026 3:58:39 PM com.google.cloud.datastore.emulator.firestore.websocket.WebSocketChannelHandler channelClosed
-INFO: Websocket client disconnected
- {"metadata":{"emulator":{"name":"firestore"},"message":"Dec 27, 2026 3:58:39 PM com.google.cloud.datastore.emulator.firestore.websocket.WebSocketChannelHandler channelClosed\r\nINFO: Websocket client disconnected\r\n"}}
-[debug] [2026-12-27T10:29:23.546Z] Dec 27, 2026 3:59:23 PM com.google.cloud.datastore.emulator.firestore.websocket.WebSocketChannelHandler initChannel
-INFO: Connected to new websocket client
- {"metadata":{"emulator":{"name":"firestore"},"message":"Dec 27, 2026 3:59:23 PM com.google.cloud.datastore.emulator.firestore.websocket.WebSocketChannelHandler initChannel\r\nINFO: Connected to new websocket client\r\n"}}
-[debug] [2026-12-27T10:29:47.054Z] Dec 27, 2026 3:59:47 PM com.google.cloud.datastore.emulator.firestore.websocket.WebSocketChannelHandler channelClosed
-INFO: Websocket client disconnected
- {"metadata":{"emulator":{"name":"firestore"},"message":"Dec 27, 2026 3:59:47 PM com.google.cloud.datastore.emulator.firestore.websocket.WebSocketChannelHandler channelClosed\r\nINFO: Websocket client disconnected\r\n"}}
+[debug] [2026-12-28T09:01:49.481Z] Dec 28, 2026 2:31:49 PM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead
+INFO: Detected non-HTTP/2 connection.
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Dec 28, 2026 2:31:49 PM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead\r\nINFO: Detected non-HTTP/2 connection.\r\n"}}
+[debug] [2026-12-28T09:01:49.625Z] Dec 28, 2026 2:31:49 PM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead
+INFO: Detected HTTP/2 connection.
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Dec 28, 2026 2:31:49 PM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead\r\nINFO: Detected HTTP/2 connection.\r\n"}}
+[debug] [2026-12-28T09:01:50.253Z] Dec 28, 2026 2:31:50 PM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead
+INFO: Detected non-HTTP/2 connection.
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Dec 28, 2026 2:31:50 PM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead\r\nINFO: Detected non-HTTP/2 connection.\r\n"}}
+[debug] [2026-12-28T09:01:50.501Z] Dec 28, 2026 2:31:50 PM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead
+INFO: Detected non-HTTP/2 connection.
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Dec 28, 2026 2:31:50 PM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead\r\nINFO: Detected non-HTTP/2 connection.\r\n"}}
+[debug] [2026-12-28T09:01:50.553Z] Dec 28, 2026 2:31:50 PM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead
+INFO: Detected non-HTTP/2 connection.
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Dec 28, 2026 2:31:50 PM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead\r\nINFO: Detected non-HTTP/2 connection.\r\n"}}
+[debug] [2026-12-28T09:01:52.086Z] Dec 28, 2026 2:31:52 PM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead
+INFO: Detected non-HTTP/2 connection.
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Dec 28, 2026 2:31:52 PM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead\r\nINFO: Detected non-HTTP/2 connection.\r\n"}}
+[debug] [2026-12-28T09:01:52.091Z] Dec 28, 2026 2:31:52 PM com.google.cloud.datastore.emulator.firestore.webchannel.FirestoreV1WebChannelAdapter$FirestoreListenHandler onClose
+INFO: channel closed
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Dec 28, 2026 2:31:52 PM com.google.cloud.datastore.emulator.firestore.webchannel.FirestoreV1WebChannelAdapter$FirestoreListenHandler onClose\r\nINFO: channel closed\r\n"}}
+[debug] [2026-12-28T09:01:58.502Z] Dec 28, 2026 2:31:58 PM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead
+INFO: Detected non-HTTP/2 connection.
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Dec 28, 2026 2:31:58 PM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead\r\nINFO: Detected non-HTTP/2 connection.\r\n"}}
+[debug] [2026-12-28T09:01:58.519Z] Dec 28, 2026 2:31:58 PM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead
+INFO: Detected non-HTTP/2 connection.
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Dec 28, 2026 2:31:58 PM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead\r\nINFO: Detected non-HTTP/2 connection.\r\n"}}
+[debug] [2026-12-28T09:01:58.535Z] Dec 28, 2026 2:31:58 PM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead
+INFO: Detected non-HTTP/2 connection.
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Dec 28, 2026 2:31:58 PM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead\r\nINFO: Detected non-HTTP/2 connection.\r\n"}}
+[debug] [2026-12-28T09:01:58.536Z] Dec 28, 2026 2:31:58 PM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead
+INFO: Detected non-HTTP/2 connection.
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Dec 28, 2026 2:31:58 PM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead\r\nINFO: Detected non-HTTP/2 connection.\r\n"}}
+[debug] [2026-12-28T09:02:02.949Z] Dec 28, 2026 2:32:02 PM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead
+INFO: Detected non-HTTP/2 connection.
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Dec 28, 2026 2:32:02 PM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead\r\nINFO: Detected non-HTTP/2 connection.\r\n"}}
+[debug] [2026-12-28T09:02:08.935Z] Dec 28, 2026 2:32:08 PM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead
+INFO: Detected non-HTTP/2 connection.
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Dec 28, 2026 2:32:08 PM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead\r\nINFO: Detected non-HTTP/2 connection.\r\n"}}
+[debug] [2026-12-28T09:02:08.939Z] Dec 28, 2026 2:32:08 PM com.google.cloud.datastore.emulator.firestore.webchannel.FirestoreV1WebChannelAdapter$FirestoreListenHandler onClose
+INFO: channel closed
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Dec 28, 2026 2:32:08 PM com.google.cloud.datastore.emulator.firestore.webchannel.FirestoreV1WebChannelAdapter$FirestoreListenHandler onClose\r\nINFO: channel closed\r\n"}}
+[debug] [2026-12-28T09:02:08.943Z] Dec 28, 2026 2:32:08 PM io.netty.channel.DefaultChannelPipeline onUnhandledInboundException
+WARNING: An exceptionCaught() event was fired, and it reached at the tail of the pipeline. It usually means the last handler in the pipeline did not handle the exception.
+java.io.IOException: An established connection was aborted by the software in your host machine
+	at java.base/sun.nio.ch.SocketDispatcher.read0(Native Method)
+	at java.base/sun.nio.ch.SocketDispatcher.read(SocketDispatcher.java:47)
+	at java.base/sun.nio.ch.IOUtil.readIntoNativeBuffer(IOUtil.java:341)
+	at java.base/sun.nio.ch.IOUtil.read(IOUtil.java:295)
+	at java.base/sun.nio.ch.IOUtil.read(IOUtil.java:270)
+	at java.base/sun.nio.ch.SocketChannelImpl.implRead(SocketChannelImpl.java:422)
+	at java.base/sun.nio.ch.SocketChannelImpl.read(SocketChannelImpl.java:489)
+	at io.netty.buffer.AdaptivePoolingAllocator$AdaptiveByteBuf.setBytes(AdaptivePoolingAllocator.java:2549)
+	at io.netty.buffer.AbstractByteBuf.writeBytes(AbstractByteBuf.java:1139)
+	at io.netty.channel.socket.nio.NioSocketChannel.doReadBytes(NioSocketChannel.java:350)
+	at io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:161)
+	at io.netty.channel.nio.AbstractNioChannel$AbstractNioUnsafe.handle(AbstractNioChannel.java:445)
+	at io.netty.channel.nio.NioIoHandler$DefaultNioRegistration.handle(NioIoHandler.java:388)
+	at io.netty.channel.nio.NioIoHandler.processSelectedKey(NioIoHandler.java:596)
+	at io.netty.channel.nio.NioIoHandler.processSelectedKeysPlain(NioIoHandler.java:541)
+	at io.netty.channel.nio.NioIoHandler.processSelectedKeys(NioIoHandler.java:514)
+	at io.netty.channel.nio.NioIoHandler.run(NioIoHandler.java:484)
+	at io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:225)
+	at io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:196)
+	at io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1204)
+	at io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Dec 28, 2026 2:32:08 PM io.netty.channel.DefaultChannelPipeline onUnhandledInboundException\r\nWARNING: An exceptionCaught() event was fired, and it reached at the tail of the pipeline. It usually means the last handler in the pipeline did not handle the exception.\r\njava.io.IOException: An established connection was aborted by the software in your host machine\r\n\tat java.base/sun.nio.ch.SocketDispatcher.read0(Native Method)\r\n\tat java.base/sun.nio.ch.SocketDispatcher.read(SocketDispatcher.java:47)\r\n\tat java.base/sun.nio.ch.IOUtil.readIntoNativeBuffer(IOUtil.java:341)\r\n\tat java.base/sun.nio.ch.IOUtil.read(IOUtil.java:295)\r\n\tat java.base/sun.nio.ch.IOUtil.read(IOUtil.java:270)\r\n\tat java.base/sun.nio.ch.SocketChannelImpl.implRead(SocketChannelImpl.java:422)\r\n\tat java.base/sun.nio.ch.SocketChannelImpl.read(SocketChannelImpl.java:489)\r\n\tat io.netty.buffer.AdaptivePoolingAllocator$AdaptiveByteBuf.setBytes(AdaptivePoolingAllocator.java:2549)\r\n\tat io.netty.buffer.AbstractByteBuf.writeBytes(AbstractByteBuf.java:1139)\r\n\tat io.netty.channel.socket.nio.NioSocketChannel.doReadBytes(NioSocketChannel.java:350)\r\n\tat io.netty.channel.nio.AbstractNioByteChannel$NioByteUnsafe.read(AbstractNioByteChannel.java:161)\r\n\tat io.netty.channel.nio.AbstractNioChannel$AbstractNioUnsafe.handle(AbstractNioChannel.java:445)\r\n\tat io.netty.channel.nio.NioIoHandler$DefaultNioRegistration.handle(NioIoHandler.java:388)\r\n\tat io.netty.channel.nio.NioIoHandler.processSelectedKey(NioIoHandler.java:596)\r\n\tat io.netty.channel.nio.NioIoHandler.processSelectedKeysPlain(NioIoHandler.java:541)\r\n\tat io.netty.channel.nio.NioIoHandler.processSelectedKeys(NioIoHandler.java:514)\r\n\tat io.netty.channel.nio.NioIoHandler.run(NioIoHandler.java:484)\r\n\tat io.netty.channel.SingleThreadIoEventLoop.runIo(SingleThreadIoEventLoop.java:225)\r\n\tat io.netty.channel.SingleThreadIoEventLoop.run(SingleThreadIoEventLoop.java:196)\r\n\tat io.netty.util.concurrent.SingleThreadEventExecutor$5.run(SingleThreadEventExecutor.java:1204)\r\n\tat io.netty.util.internal.ThreadExecutorMap$2.run(ThreadExecutorMap.java:74)\r\n\tat io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)\r\n\tat java.base/java.lang.Thread.run(Thread.java:1474)\r\n\r\n"}}
+[info] i  emulators: Received export request. Exporting data to D:\Srikanth\Academics\Python\Karaoke Portal - All device compatible\emulator-data. 
+[debug] [2026-12-28T09:04:09.326Z] >>> [apiv2][query] POST http://127.0.0.1:8080/emulator/v1/projects/karaoke-portal-79edb:export [none]
+[debug] [2026-12-28T09:04:09.327Z] >>> [apiv2][body] POST http://127.0.0.1:8080/emulator/v1/projects/karaoke-portal-79edb:export {"database":"projects/karaoke-portal-79edb/databases/(default)","export_directory":"firebase-export-1798448649323KF4MOp","export_name":"firestore_export"}
+[debug] [2026-12-28T09:04:09.336Z] Dec 28, 2026 2:34:09 PM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead
+INFO: Detected non-HTTP/2 connection.
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Dec 28, 2026 2:34:09 PM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead\r\nINFO: Detected non-HTTP/2 connection.\r\n"}}
+[debug] [2026-12-28T09:04:09.347Z] Dec 28, 2026 2:34:09 PM com.google.cloud.datastore.emulator.impl.firestore.CloudFirestoreV1 exportData
+INFO: Exporting emulator data to firebase-export-1798448649323KF4MOp/firestore_export
+ {"metadata":{"emulator":{"name":"firestore"},"message":"Dec 28, 2026 2:34:09 PM com.google.cloud.datastore.emulator.impl.firestore.CloudFirestoreV1 exportData\r\nINFO: Exporting emulator data to firebase-export-1798448649323KF4MOp/firestore_export\r\n"}}
+[debug] [2026-12-28T09:04:09.532Z] <<< [apiv2][status] POST http://127.0.0.1:8080/emulator/v1/projects/karaoke-portal-79edb:export 200
+[debug] [2026-12-28T09:04:09.532Z] <<< [apiv2][body] POST http://127.0.0.1:8080/emulator/v1/projects/karaoke-portal-79edb:export {}
+[debug] [2026-12-28T09:04:09.534Z] >>> [apiv2][query] GET http://127.0.0.1:9099/identitytoolkit.googleapis.com/v2/projects/karaoke-portal-79edb/tenants [none]
+[debug] [2026-12-28T09:04:09.677Z] <<< [apiv2][status] GET http://127.0.0.1:9099/identitytoolkit.googleapis.com/v2/projects/karaoke-portal-79edb/tenants 200
+[debug] [2026-12-28T09:04:09.678Z] <<< [apiv2][body] GET http://127.0.0.1:9099/identitytoolkit.googleapis.com/v2/projects/karaoke-portal-79edb/tenants {"tenants":[]}
+[debug] [2026-12-28T09:04:09.678Z] Exporting auth users in Project karaoke-portal-79edb default tenant to firebase-export-1798448649323KF4MOp\auth_export\accounts.json
+[debug] [2026-12-28T09:04:09.813Z] Exporting project config in Project karaoke-portal-79edb to firebase-export-1798448649323KF4MOp\auth_export\accounts.json
+[debug] [2026-12-28T09:04:09.865Z] >>> [apiv2][query] POST http://127.0.0.1:9199/internal/export [none]
+[debug] [2026-12-28T09:04:09.866Z] >>> [apiv2][body] POST http://127.0.0.1:9199/internal/export {"path":"firebase-export-1798448649323KF4MOp\\storage_export","initiatedBy":"karaoke-portal-manager"}
+[debug] [2026-12-28T09:04:10.736Z] <<< [apiv2][status] POST http://127.0.0.1:9199/internal/export 200
+[debug] [2026-12-28T09:04:10.736Z] <<< [apiv2][body] POST http://127.0.0.1:9199/internal/export [stream]
+[debug] [2026-12-28T09:04:10.765Z] hubExport: swapping firebase-export-1798448649323KF4MOp with D:\Srikanth\Academics\Python\Karaoke Portal - All device compatible\emulator-data
+[info] +  emulators: Export complete. 
+[warn] !  firestore: Fatal error occurred: 
+   Firestore Emulator has exited with code: 4294967295, 
+   stopping all running emulators {"metadata":{"emulator":{"name":"firestore"},"message":"Fatal error occurred: \n   Firestore Emulator has exited with code: 4294967295, \n   stopping all running emulators"}}

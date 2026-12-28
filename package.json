@@ -3,11 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": "22"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "sync:prod-to-emulator": "node scripts/sync-production-to-emulator.mjs"
   },
   "dependencies": {
     "@distube/ytdl-core": "^4.16.12",

@@ -66,6 +66,73 @@ function openTerminal(command) {
   return runSync(`Start-Process powershell.exe -ArgumentList '-NoExit','-NoProfile','-Command',${psQuote(terminalCommand)}`, 30000);
 }
 
+function findLoggedLocalAppUrl(record) {
+  if (!record || record.status !== "running") return null;
+  const plainLogs = record.logs.replace(/\u001b\[[0-?]*[ -/]*[@-~]/g, "");
+  const match = plainLogs.match(/https?:\/\/(?:localhost|127\.0\.0\.1):\d+/i);
+  return match ? match[0].replace("127.0.0.1", "localhost") : null;
+}
+
+function probeLocalPort(port) {
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = (value) => {
+      if (settled) return;
+      settled = true;
+      resolve(value);
+    };
+    const request = http.get(`http://127.0.0.1:${port}/login/`, { timeout: 10000 }, (response) => {
+      response.resume();
+      finish(response.statusCode && response.statusCode < 500 ? port : null);
+    });
+    request.once("timeout", () => request.destroy());
+    request.once("error", () => finish(null));
+  });
+}
+
+async function findRunningLocalAppUrl() {
+  const appLabels = ["app-emulator", "app-mock", "app-production"];
+  for (const label of appLabels) {
+    const record = processes.get(label);
+    const loggedUrl = findLoggedLocalAppUrl(record);
+    if (loggedUrl) return `${loggedUrl}/login/`;
+  }
+
+  for (let port = 3000; port <= 3010; port += 1) {
+    const foundPort = await probeLocalPort(port);
+    if (foundPort) return `http://localhost:${foundPort}/login/`;
+  }
+  return null;
+}
+
+const processDefinitions = {
+  "emulators": node22Prefix + "New-Item -ItemType Directory -Force -Path .\\emulator-data | Out-Null; firebase.cmd emulators:start --only auth,firestore,storage,functions --import=.\\emulator-data --export-on-exit=.\\emulator-data",
+  "app-emulator": node22Prefix + "Remove-Item Env:NEXT_PUBLIC_APP_MODE -ErrorAction SilentlyContinue; Remove-Item Env:NEXT_PUBLIC_USE_FIREBASE_EMULATORS -ErrorAction SilentlyContinue; $env:NEXT_PUBLIC_USE_FIREBASE_EMULATORS=\"true\"; npm.cmd run dev",
+};
+
+async function waitForLocalAppUrl(label, timeoutMs = 60000) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    const record = processes.get(label);
+    const loggedUrl = findLoggedLocalAppUrl(record);
+    if (loggedUrl) return `${loggedUrl}/login/`;
+    await new Promise(resolve => setTimeout(resolve, 1000));
+  }
+  return null;
+}
+
+async function openOrStartLocalApp(mode) {
+  const label = "app-emulator";
+  if (processes.get(label)?.status === "running") {
+    const url = await waitForLocalAppUrl(label, 5000);
+    if (url) return url;
+  }
+
+  const result = startPersistent(label, processDefinitions[label]);
+  if (!result.ok) return null;
+  return waitForLocalAppUrl(label);
+}
+
 function ensureEnvironmentFile() {
   const envPath = path.join(ROOT_DIR, ".env.local");
   if (!fs.existsSync(envPath)) {
@@ -109,12 +176,58 @@ function startPersistent(label, command) {
   return { ok: true, label, status: "running" };
 }
 
-function stopPersistent(label) {
+async function stopPersistent(label) {
   const record = processes.get(label);
   if (!record) return { ok: true, label, status: "stopped" };
   if (record.status !== "running") {
     processes.delete(label);
     return { ok: true, label, status: "stopped" };
+  }
+
+  if (label === "emulators") {
+    let exportSucceeded = false;
+    let exportError;
+    const exportPath = path.join(ROOT_DIR, "emulator-data");
+    try {
+      const response = await fetch("http://127.0.0.1:4400/_admin/export", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          path: exportPath,
+          initiatedBy: "karaoke-portal-manager",
+        }),
+      });
+      if (!response.ok) throw new Error(`Emulator export returned HTTP ${response.status}`);
+      exportSucceeded = true;
+      record.logs += `\nEmulator export complete: ${exportPath}`;
+    } catch (error) {
+      exportError = error.message;
+      record.logs += `\nEmulator export failed: ${error.message}`;
+    }
+
+    const pid = record.proc.pid;
+    const script =
+      `$root=[int]${pid}; $ids=@($root); for($i=0;$i -lt $ids.Count;$i++){` +
+      `Get-CimInstance Win32_Process -Filter ('ParentProcessId = {0}' -f $ids[$i]) -ErrorAction SilentlyContinue | ForEach-Object { $ids += [int]$_.ProcessId } };` +
+      `$ids | Sort-Object -Unique -Descending | ForEach-Object { Stop-Process -Id $_ -Force -ErrorAction SilentlyContinue }`;
+    runSync(script, 30000);
+    record.status = "stopping";
+    setTimeout(() => {
+      if (processes.get(label) === record) processes.delete(label);
+    }, 1500);
+    return {
+      ok: exportSucceeded,
+      label,
+      status: "stopping",
+      export: {
+        ok: exportSucceeded,
+        path: exportPath,
+        message: exportSucceeded
+          ? `Emulator data exported successfully to ${exportPath}`
+          : `Emulator data export failed: ${exportError || "Unknown export error"}`,
+      },
+      error: exportSucceeded ? undefined : "Emulator data export failed",
+    };
   }
 
   const pid = record.proc.pid;
@@ -187,8 +300,24 @@ const server = http.createServer(async (req, res) => {
       else if (body.id === "open-env") result = ensureEnvironmentFile();
       else if (body.id === "open-firebase-console") result = openItem("https://console.firebase.google.com/project/karaoke-portal-79edb");
       else if (body.id === "open-google-console") result = openItem("https://console.cloud.google.com/home/dashboard?project=karaoke-portal-79edb");
+      else if (body.id === "open-firebase-auth") result = openItem("https://console.firebase.google.com/project/karaoke-portal-79edb/authentication/users");
+      else if (body.id === "open-firebase-firestore") result = openItem("https://console.firebase.google.com/project/karaoke-portal-79edb/firestore");
+      else if (body.id === "open-firebase-storage") result = openItem("https://console.firebase.google.com/project/karaoke-portal-79edb/storage");
+      else if (body.id === "open-firebase-hosting") result = openItem("https://console.firebase.google.com/project/karaoke-portal-79edb/hosting");
+      else if (body.id === "open-firestore-rules") result = openItem("https://console.firebase.google.com/project/karaoke-portal-79edb/firestore/rules");
+      else if (body.id === "open-storage-rules") result = openItem("https://console.firebase.google.com/project/karaoke-portal-79edb/storage/rules");
       else if (body.id === "open-hosting") result = openItem("https://karaoke-portal-79edb.web.app");
       else if (body.id === "open-emulator-ui") result = openItem("http://127.0.0.1:4000");
+      else if (body.id === "open-local-app") {
+        const appUrl = await openOrStartLocalApp(body.mode);
+        if (!appUrl) {
+          sendJson(res, 409, { ok: false, error: "The local app did not become reachable within 60 seconds. Check the process output/log for startup errors." });
+          return;
+        }
+        result = openItem(appUrl);
+        sendJson(res, 200, { ok: result.status === 0 || result.status === undefined, stdout: `Opened ${appUrl}`, stderr: result.stderr || "" });
+        return;
+      }
       else {
         sendJson(res, 400, { ok: false, error: "Unknown special action" });
         return;
@@ -203,17 +332,11 @@ const server = http.createServer(async (req, res) => {
   if (parsed.pathname === "/api/start" && req.method === "POST") {
     try {
       const body = await readBody(req);
-      const definitions = {
-        "emulators": node22Prefix + "firebase.cmd emulators:start --only auth,firestore,storage",
-        "app-emulator": node22Prefix + "Remove-Item Env:NEXT_PUBLIC_APP_MODE -ErrorAction SilentlyContinue; Remove-Item Env:NEXT_PUBLIC_USE_FIREBASE_EMULATORS -ErrorAction SilentlyContinue; $env:NEXT_PUBLIC_USE_FIREBASE_EMULATORS=\"true\"; npm.cmd run dev",
-        "app-mock": node22Prefix + "Remove-Item Env:NEXT_PUBLIC_USE_FIREBASE_EMULATORS -ErrorAction SilentlyContinue; $env:NEXT_PUBLIC_APP_MODE=\"mock\"; npm.cmd run dev",
-        "app-production": node22Prefix + "Remove-Item Env:NEXT_PUBLIC_APP_MODE -ErrorAction SilentlyContinue; Remove-Item Env:NEXT_PUBLIC_USE_FIREBASE_EMULATORS -ErrorAction SilentlyContinue; npm.cmd run dev"
-      };
-      if (!definitions[body.id]) {
+      if (!processDefinitions[body.id]) {
         sendJson(res, 400, { ok: false, error: "Unknown process" });
         return;
       }
-      sendJson(res, 200, startPersistent(body.id, definitions[body.id]));
+      sendJson(res, 200, startPersistent(body.id, processDefinitions[body.id]));
     } catch (error) {
       sendJson(res, 400, { ok: false, error: error.message });
     }
@@ -224,10 +347,10 @@ const server = http.createServer(async (req, res) => {
     try {
       const body = await readBody(req);
       if (body.id === "app") {
-        const results = ["app-emulator", "app-mock", "app-production"].map(stopPersistent);
+        const results = await Promise.all(["app-emulator"].map(stopPersistent));
         sendJson(res, 200, { ok: true, results });
       } else {
-        sendJson(res, 200, stopPersistent(body.id));
+        sendJson(res, 200, await stopPersistent(body.id));
       }
     } catch (error) {
       sendJson(res, 400, { ok: false, error: error.message });

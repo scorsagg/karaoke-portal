@@ -93,6 +93,26 @@ Do not set `NEXT_PUBLIC_APP_MODE=mock` when testing emulator Firebase behavior.
 
 Emulator users are separate from production Authentication users.
 
+For a staging copy of production account identities and Firestore documents, first start
+the Auth and Firestore emulators, authenticate Application Default Credentials to production,
+and run:
+
+```powershell
+$env:STAGING_USER_PASSWORD="<a non-production temporary password>"
+npm run sync:prod-to-emulator
+Remove-Item Env:STAGING_USER_PASSWORD
+```
+
+The sync recreates production user UIDs, email/phone fields, profile fields, disabled state,
+and custom claims in emulator Auth. Firebase does not permit exporting production password
+credentials through this workflow, so every recreated account uses
+`STAGING_USER_PASSWORD`. Production social-provider sign-in cannot be reproduced; account
+records are copied, but provider sign-in should be treated separately. Firestore is copied
+recursively. Storage objects and the deployed production rule revisions are not copied by
+this command. Emulator rules continue to come from `firestore.rules` and `storage.rules`;
+review/reconcile those files against production in Firebase Console before using the staging
+environment as a production replica.
+
 ### Create test roles
 
 Open http://localhost:4000/firestore and create:
@@ -164,6 +184,10 @@ Do not commit emulator exports containing sensitive data. `/emulator-data/` is i
 - Stop Next.js: press `Ctrl+C` in Terminal 2.
 - Stop Firebase emulators: press `Ctrl+C` in Terminal 1.
 - If emulator shutdown/export prompts in terminal, answer according to whether the state should be exported.
+
+When stopping staging services through the Karaoke Portal Manager, the console output
+shows that emulator data export has started and reports the destination or export failure
+after the Emulator Hub completes the export request.
 
 ## 7. Validate rules locally
 

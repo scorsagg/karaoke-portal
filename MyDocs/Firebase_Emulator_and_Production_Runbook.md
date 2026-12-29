@@ -114,6 +114,16 @@ deployed production rule revisions are not copied by this command. Emulator rule
 to come from `firestore.rules` and `storage.rules`; review/reconcile those files against
 production in Firebase Console before using the staging environment as a production replica.
 
+After syncing, reconcile emulator-only media metadata for objects present in emulator
+Storage:
+
+```powershell
+npm run reconcile:emulator-media
+```
+
+This creates missing `users/{uid}/songs/{fileName}` documents and preserves existing
+metadata. It does not modify production.
+
 ### Create test roles
 
 Open http://localhost:4000/firestore and create:

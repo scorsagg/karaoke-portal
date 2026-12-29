@@ -2,8 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { storage, auth, db, functions } from "@/lib/firebase";
-import { ref, uploadBytesResumable, getDownloadURL, listAll, getMetadata } from "firebase/storage";
-import { doc, setDoc, serverTimestamp, getDocs, collection } from "firebase/firestore";
+import { ref, uploadBytesResumable, getDownloadURL, listAll, getMetadata, deleteObject } from "firebase/storage";
+import { doc, setDoc, serverTimestamp, getDocs, collection, deleteDoc } from "firebase/firestore";
 import { httpsCallable } from "firebase/functions";
 import { useAuth } from "@/components/AuthProvider";
 
@@ -38,8 +38,12 @@ export default function MediaPage() {
   useEffect(() => {
     if (!user) return;
     setSelectedUserUid(user.uid);
-    fetchAllUsers();
-  }, [user]);
+    if (role === "admin") {
+      fetchAllUsers();
+    } else {
+      setAllUsers([{ uid: user.uid, email: user.email || "" }]);
+    }
+  }, [role, user]);
 
   useEffect(() => {
     if (selectedUserUid) {
@@ -139,9 +143,14 @@ const handleUpload = () => {
         fetchUserFiles(currentUser.uid);
       } catch (docError: unknown) {
         console.error("Firestore document error:", docError);
+        try {
+          await deleteObject(uploadTask.snapshot.ref);
+        } catch (cleanupError) {
+          console.error("Failed to remove orphaned uploaded object:", cleanupError);
+        }
         const message = docError instanceof Error ? docError.message : "Unknown error";
         alert(
-          `Upload completed but failed to save to database: ${message}`
+          `Upload could not be finalized: ${message}. The uploaded object was removed when possible.`
         );
         setUploading(false);
         setFile(null);
@@ -157,10 +166,12 @@ const handleUpload = () => {
     setConverting(true);
 
     try {
-      // Use Cloud Function for production, local API for development
-      const apiUrl = process.env.NODE_ENV === 'production' 
-        ? 'https://us-central1-karaoke-portal-79edb.cloudfunctions.net/processVideo'
-        : '/api/convert';
+      const isLocalEmulator = process.env.NEXT_PUBLIC_USE_FIREBASE_EMULATORS === "true"
+        && typeof window !== "undefined"
+        && ["localhost", "127.0.0.1"].includes(window.location.hostname);
+      const apiUrl = isLocalEmulator
+        ? `http://127.0.0.1:5001/${functions.app.options.projectId}/us-central1/processVideo`
+        : "https://us-central1-karaoke-portal-79edb.cloudfunctions.net/processVideo";
 
       const response = await fetch(apiUrl, {
         method: "POST",
@@ -193,7 +204,10 @@ const handleUpload = () => {
       fetchUserFiles(auth.currentUser.uid);
     } catch (error: any) {
       console.error("[Media Page] Conversion error:", error);
-      alert(`Error: ${error.message}`);
+      const message = error?.message === "Status code: 403"
+        ? "YouTube denied the direct video request (HTTP 403). Upload a video file you own or are authorized to use instead."
+        : error?.message || "Video conversion failed.";
+      alert(`Error: ${message}`);
     } finally {
       setConverting(false);
     }
@@ -202,14 +216,19 @@ const handleUpload = () => {
   const isViewingSelf = auth.currentUser?.uid === selectedUserUid;
 
   const handleDelete = async (fileName: string) => {
-    if (role !== "admin") return;
     if (!selectedUserUid) return;
     if (!window.confirm(`Delete "${fileName}"?`)) return;
 
     setDeletingFile(fileName);
     try {
-      const deleteMedia = httpsCallable(functions, "adminDeleteMedia");
-      await deleteMedia({ uid: selectedUserUid, fileName });
+      if (isViewingSelf) {
+        await deleteObject(ref(storage, `users/${selectedUserUid}/${fileName}`));
+        await deleteDoc(doc(db, "users", selectedUserUid, "songs", fileName));
+      } else {
+        if (role !== "admin") return;
+        const deleteMedia = httpsCallable(functions, "adminDeleteMedia");
+        await deleteMedia({ uid: selectedUserUid, fileName });
+      }
       await fetchUserFiles(selectedUserUid);
     } catch (error) {
       console.error("Failed to delete media:", error);
@@ -220,14 +239,28 @@ const handleUpload = () => {
   };
 
   const handleDeleteFolder = async () => {
-    if (role !== "admin" || !selectedUserUid) return;
+    if (!selectedUserUid) return;
+    if (!isViewingSelf && role !== "admin") return;
     const folderLabel = allUsers.find((user) => user.uid === selectedUserUid)?.email || selectedUserUid;
     if (!window.confirm(`Delete all media in "${folderLabel}"? This cannot be undone.`)) return;
 
     setDeletingFolder(true);
     try {
-      const deleteMedia = httpsCallable(functions, "adminDeleteMedia");
-      await deleteMedia({ uid: selectedUserUid, deleteFolder: true });
+      if (isViewingSelf) {
+        const folderRef = ref(storage, `users/${selectedUserUid}`);
+        const contents = await listAll(folderRef);
+        await Promise.all(contents.items.map((item) => deleteObject(item)));
+
+        const metadataSnapshot = await getDocs(
+          collection(db, "users", selectedUserUid, "songs"),
+        );
+        await Promise.all(
+          metadataSnapshot.docs.map((metadataDoc) => deleteDoc(metadataDoc.ref)),
+        );
+      } else {
+        const deleteMedia = httpsCallable(functions, "adminDeleteMedia");
+        await deleteMedia({ uid: selectedUserUid, deleteFolder: true });
+      }
       await fetchUserFiles(selectedUserUid);
     } catch (error) {
       console.error("Failed to delete media folder:", error);
@@ -261,7 +294,7 @@ const handleUpload = () => {
               </option>
             ))}
           </select>
-          {role === "admin" && selectedUserUid && (
+          {(isViewingSelf || role === "admin") && selectedUserUid && (
             <button
               onClick={handleDeleteFolder}
               disabled={deletingFolder}
@@ -312,7 +345,7 @@ const handleUpload = () => {
                 value={videoLink}
                 onChange={(e) => setVideoLink(e.target.value)}
                 placeholder="Paste YouTube link here..."
-                className="w-full px-4 py-2 text-sm rounded-full border border-slate-200 bg-white outline-none focus:border-blue-500 transition-all"
+                className="w-full px-4 py-2 text-sm text-slate-900 placeholder:text-slate-400 rounded-full border border-slate-200 bg-white outline-none focus:border-blue-500 transition-all"
               />
               <button
                 onClick={handleLinkConversion}
@@ -339,7 +372,7 @@ const handleUpload = () => {
                 <th className="px-6 py-3 font-semibold">Name</th>
                 <th className="px-6 py-3 font-semibold">Size</th>
                 <th className="px-6 py-3 font-semibold">Uploaded</th>
-                {role === "admin" && <th className="px-6 py-3 font-semibold">Actions</th>}
+                {(isViewingSelf || role === "admin") && <th className="px-6 py-3 font-semibold">Actions</th>}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-sm">
@@ -356,7 +389,7 @@ const handleUpload = () => {
                   <td className="px-6 py-4 font-bold text-slate-900 select-all">{f.name}</td>
                   <td className="px-6 py-4 text-slate-600">{(f.size / (1024 * 1024)).toFixed(2)} MB</td>
                   <td className="px-6 py-4 text-slate-600">{f.updatedAt}</td>
-                  {role === "admin" && (
+                  {(isViewingSelf || role === "admin") && (
                     <td className="px-6 py-4">
                       <button
                         onClick={() => handleDelete(f.name)}
@@ -369,7 +402,7 @@ const handleUpload = () => {
                   )}
                 </tr>
               )) : (
-                <tr><td colSpan={role === "admin" ? 5 : 4} className="p-10 text-center text-slate-400">No uploads found in this folder.</td></tr>
+                <tr><td colSpan={isViewingSelf || role === "admin" ? 5 : 4} className="p-10 text-center text-slate-400">No uploads found in this folder.</td></tr>
               )}
             </tbody>
           </table>

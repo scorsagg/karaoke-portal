@@ -11,6 +11,7 @@ if (Test-Path "out") { Remove-Item -LiteralPath "out" -Recurse -Force }
 
 # 3. Create a fresh production build
 Write-Host "Building the application..." -ForegroundColor Cyan
+$env:NEXT_PUBLIC_APP_MODE = "production"
 $env:NEXT_PUBLIC_USE_FIREBASE_EMULATORS = "false"
 npm run build
 if ($LASTEXITCODE -ne 0) {

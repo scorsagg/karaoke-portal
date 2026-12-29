@@ -78,6 +78,7 @@ for (const productionFile of productionFiles) {
     localPath: destination,
     objectName: productionFile.name,
     contentType: metadata.contentType,
+    size: Number(metadata.size || 0),
   });
 }
 
@@ -148,6 +149,23 @@ for (const storageCopy of storageCopies) {
       ? { contentType: storageCopy.contentType }
       : undefined,
   });
+
+  const [, uid, ...fileParts] = storageCopy.objectName.split("/");
+  const fileName = fileParts.join("/");
+  if (!uid || !fileName) continue;
+
+  const userSnapshot = await emulatorFirestore.doc(`users/${uid}`).get();
+  await emulatorFirestore
+    .doc(`users/${uid}/songs/${fileName}`)
+    .set({
+      title: fileName.replace(/\.mp4$/i, ""),
+      storagePath: storageCopy.objectName,
+      uid,
+      uploadedBy:
+        userSnapshot.data()?.email || null,
+      size: storageCopy.size,
+      contentType: storageCopy.contentType || null,
+    });
 }
 
 await rm(tempDirectory, { recursive: true, force: true });

@@ -20,9 +20,9 @@ const actions = {
   "install-app-deps": { command: node22Prefix + "npm.cmd install" },
   "install-functions-deps": { command: node22Prefix + "npm.cmd --prefix .\\functions install" },
   "lint": { command: node22Prefix + "npm.cmd run lint" },
-  "build": { command: node22Prefix + "npm.cmd run build", timeout: 600000 },
+  "build": { command: node22Prefix + "$env:NEXT_PUBLIC_APP_MODE=\"production\"; $env:NEXT_PUBLIC_USE_FIREBASE_EMULATORS=\"false\"; npm.cmd run build", timeout: 600000 },
   "rules-dry-run": { command: node22Prefix + "firebase.cmd deploy --only firestore:rules,storage --dry-run", timeout: 300000 },
-  "deploy-hosting": { command: node22Prefix + "firebase.cmd deploy --only hosting", timeout: 600000, confirmation: true },
+  "deploy-hosting": { command: node22Prefix + "& .\\deploy-karaoke-portal.ps1", timeout: 900000, confirmation: true },
   "deploy-rules": { command: node22Prefix + "firebase.cmd deploy --only firestore:rules,storage", timeout: 600000, confirmation: true },
   "deploy-functions": { command: node22Prefix + "$env:FUNCTIONS_DISCOVERY_TIMEOUT=\"60\"; firebase.cmd deploy --only functions", timeout: 900000, confirmation: true }
 };
@@ -106,7 +106,7 @@ async function findRunningLocalAppUrl() {
 }
 
 const processDefinitions = {
-  "emulators": node22Prefix + "New-Item -ItemType Directory -Force -Path .\\emulator-data | Out-Null; firebase.cmd emulators:start --only auth,firestore,storage,functions --import=.\\emulator-data --export-on-exit=.\\emulator-data",
+  "emulators": node22Prefix + "New-Item -ItemType Directory -Force -Path .\\emulator-data | Out-Null; $env:FUNCTIONS_DISCOVERY_TIMEOUT=\"60\"; firebase.cmd emulators:start --only auth,firestore,storage,functions --import=.\\emulator-data --export-on-exit=.\\emulator-data",
   "app-emulator": node22Prefix + "Remove-Item Env:NEXT_PUBLIC_APP_MODE -ErrorAction SilentlyContinue; Remove-Item Env:NEXT_PUBLIC_USE_FIREBASE_EMULATORS -ErrorAction SilentlyContinue; $env:NEXT_PUBLIC_USE_FIREBASE_EMULATORS=\"true\"; npm.cmd run dev",
 };
 

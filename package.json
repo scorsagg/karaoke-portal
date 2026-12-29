@@ -11,7 +11,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "sync:prod-to-emulator": "node scripts/sync-production-to-emulator.mjs"
+    "sync:prod-to-emulator": "node scripts/sync-production-to-emulator.mjs",
+    "reconcile:emulator-media": "node scripts/reconcile-emulator-media-metadata.mjs"
   },
   "dependencies": {
     "@distube/ytdl-core": "^4.16.12",
